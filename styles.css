@@ -1106,7 +1106,7 @@ body.viewer-open{overflow:hidden}
 }
 .work-gallery .work-art.little-grown-photo::before{
  content:"";position:absolute;inset:-16px;z-index:0;
- background:url("assets/little-grown-featured-v39.webp?v=1") center/cover no-repeat;
+ background:url("assets/published/little-grown-published-carousel.webp") center/cover no-repeat;
  filter:blur(17px) saturate(.76);opacity:.53;pointer-events:none;
 }
 .work-gallery .work-art.little-grown-photo .little-grown-photo-img{
