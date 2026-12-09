@@ -384,8 +384,8 @@
     });
   }
 
-  // V4.6 — Brand Stories supports both TikTok and verified Facebook post / Reel embeds.
-  // The drawer must never cover or forcibly expire a third-party player.
+  // V4.9.3 — Brand Stories reuse the exact Featured Campaigns modal shell.
+  // Existing Facebook and TikTok sources and category-specific paging remain intact.
   const brandDrawer = document.getElementById('brand-story-drawer');
   const brandStories = [...document.querySelectorAll('.portfolio-story-item a[data-video-id], .portfolio-story-item a[data-embed-kind][data-embed-ref]')];
   if (brandDrawer && typeof brandDrawer.showModal === 'function' && brandStories.length) {
@@ -400,6 +400,9 @@
     const brandNext = document.getElementById('brand-drawer-next');
     const brandCount = document.getElementById('brand-drawer-count');
     const brandContent = document.getElementById('brand-drawer-content');
+    const brandFacts = document.getElementById('brand-drawer-facts');
+    const brandDescription = brandDrawer.querySelector('.viewer-description');
+    const brandMedia = brandDrawer.querySelector('.viewer-media');
     let brandIndex = -1;
     let brandTrigger = null;
 
@@ -415,7 +418,7 @@
         const route = kind === 'facebook-video' ? 'video.php' : 'post.php';
         const url = new URL('https://www.facebook.com/plugins/' + route);
         url.searchParams.set('href', ref);
-        url.searchParams.set('width', '325');
+        url.searchParams.set('width', '500');
         url.searchParams.set('show_text', kind === 'facebook-post' ? 'true' : 'false');
         return url.toString();
       }
@@ -433,8 +436,32 @@
       const name = link.querySelector('.portfolio-story-name')?.textContent?.trim() || 'Brand story';
       const platform = link.dataset.videoId ? 'TikTok' : 'Facebook';
       brandTitle.textContent = name;
-      brandKicker.textContent = link.dataset.storyType || 'PUBLISHED PRODUCT-EXCHANGE FEATURE';
-      brandCaption.textContent = link.dataset.storyCaption || 'A creator-published everyday product story on TikTok.';
+      const card = link.closest('.portfolio-story-item');
+      const categoryLabel = card?.querySelector('.card-type')?.textContent?.trim() || 'Published creator work';
+      const projectSummary = card?.querySelector('.portfolio-story-info p')?.textContent?.trim() || '';
+      const format = link.dataset.videoId ? 'TikTok video'
+        : link.dataset.embedKind === 'facebook-post' ? 'Facebook photo post' : 'Facebook Reel';
+      const arrangement = link.dataset.storyType || '';
+      brandKicker.textContent = arrangement || categoryLabel;
+      brandCaption.textContent = link.dataset.storyCaption || projectSummary ||
+        'Published creator work on ' + platform + '.';
+      brandFacts.replaceChildren();
+      const addFact = (label, value) => {
+        const item = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        item.append(term, description);
+        brandFacts.appendChild(item);
+      };
+      addFact('Content category', categoryLabel);
+      addFact('Content', projectSummary || format);
+      addFact('Creator role', 'Creator-published ' + format);
+      if (/GIFTED PR/i.test(arrangement)) addFact('Collaboration type', 'Gifted PR');
+      else if (/PRODUCT EXCHANGE/i.test(arrangement)) addFact('Collaboration type', 'Product exchange');
+      else if (/HOSTED EXPERIENCE/i.test(arrangement)) addFact('Collaboration type', 'Hosted experience');
+      else if (/PAID SPONSORSHIP|PAID CAMPAIGN/i.test(arrangement)) addFact('Collaboration type', 'Paid campaign');
       brandOriginal.href = link.href;
       brandFallback.href = link.href;
       brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(shown.length).padStart(2,'0');
@@ -444,13 +471,15 @@
       brandFrame.title = 'Embedded ' + name + ' on ' + platform;
       brandFrame.src = src;
       if (!brandDrawer.open) brandDrawer.showModal();
-      document.body.classList.add('brand-drawer-open');
+      document.body.classList.add('viewer-open');
       brandContent.scrollTop = 0;
+      if (brandDescription) brandDescription.scrollTop = 0;
+      if (brandMedia) brandMedia.scrollTop = 0;
     };
 
     const resetBrandDrawer = () => {
       brandFrame.src = 'about:blank';
-      document.body.classList.remove('brand-drawer-open');
+      document.body.classList.remove('viewer-open');
       brandTrigger?.focus({preventScroll:true});
       brandTrigger = null;
       brandIndex = -1;
@@ -477,7 +506,7 @@
     });
     brandDrawer.addEventListener('cancel',() => {
       brandFrame.src = 'about:blank';
-      document.body.classList.remove('brand-drawer-open');
+      document.body.classList.remove('viewer-open');
     });
     brandDrawer.addEventListener('close',resetBrandDrawer);
   }
