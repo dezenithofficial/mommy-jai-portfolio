@@ -1875,3 +1875,78 @@ body.viewer-open{overflow:hidden}
     translate:none!important;
   }
 }
+
+
+/* V4.9.4 — Final gallery polish.
+   One clear project action, legible metadata and reversible, source-faithful poster lift. */
+.portfolio-unified-gallery .campaign-item > .work-card {
+  display:flex;
+  flex-direction:column;
+}
+.portfolio-unified-gallery .campaign-item .card-info {
+  display:flex;
+  flex:1;
+  min-height:180px;
+}
+.portfolio-unified-gallery .campaign-item .card-info > div {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  width:100%;
+  flex:1;
+}
+.portfolio-unified-gallery .portfolio-card-action {
+  margin-top:auto;
+  padding-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:750;
+  color:#79564a;
+  line-height:1.45;
+}
+.portfolio-unified-gallery .portfolio-card-action > span {
+  font-size:15px;
+  transition:translate .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .portfolio-unified-gallery a:hover .portfolio-card-action,
+  .portfolio-unified-gallery a:focus-visible .portfolio-card-action {
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .portfolio-unified-gallery a:hover .portfolio-card-action > span,
+  .portfolio-unified-gallery a:focus-visible .portfolio-card-action > span {
+    translate:2px -1px;
+  }
+}
+/* The original images remain unchanged on disk. These two posts have subtly
+   dimmer covers; adjust display exposure only, never product or face details. */
+.portfolio-story-item[data-poster-lift="subtle"] .portfolio-story-thumb {
+  filter:brightness(1.075) contrast(1.015);
+}
+.portfolio-unified-gallery .card-type {
+  font-size:11px;
+  line-height:1.55;
+  letter-spacing:.52px;
+}
+.portfolio-unified-gallery .portfolio-story-post-type {font-size:11px}
+.campaign-facts dt {font-size:11px;letter-spacing:.9px}
+.portfolio-filter {font-size:12.5px}
+.portfolio-result-status {font-size:13px}
+@media (max-width:700px) {
+  .portfolio-unified-gallery .campaign-item .card-info {min-height:182px}
+  .portfolio-filter {font-size:12px}
+  .portfolio-unified-gallery .card-type {font-size:11px;letter-spacing:.35px}
+  .portfolio-unified-gallery .campaign-item .card-info p {font-size:13px;line-height:1.55}
+  .portfolio-unified-gallery .portfolio-card-action {font-size:12.5px}
+}
+@media (max-width:540px) {
+  .portfolio-unified-gallery .campaign-item .card-info {min-height:175px}
+  .portfolio-unified-gallery .campaign-item .card-info p {font-size:14px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .portfolio-card-action > span {transition:none!important;translate:none!important}
+}
