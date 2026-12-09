@@ -478,6 +478,8 @@
     };
 
     const resetBrandDrawer = () => {
+      // A delayed close event must never clear a newly reopened viewer.
+      if (brandDrawer.open) return;
       brandFrame.src = 'about:blank';
       document.body.classList.remove('viewer-open');
       brandTrigger?.focus({preventScroll:true});
@@ -485,8 +487,8 @@
       brandIndex = -1;
     };
     const closeBrandDrawer = () => {
+      // Native close triggers one cleanup event; avoid duplicate async resets.
       if (brandDrawer.open) brandDrawer.close();
-      resetBrandDrawer();
     };
     brandStories.forEach((link,index) => {
       link.addEventListener('click',event => {
