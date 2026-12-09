@@ -242,9 +242,8 @@
       visibleLimit += portfolioBatchSize;
       renderPortfolio();
       const firstNew = matchingCards()[before];
-      if (firstNew && (portfolioMoreActions.hidden || !portfolioMoreButton.matches(':focus-visible'))) {
-        firstNew.querySelector('a')?.focus({preventScroll:false});
-      }
+      // Keep keyboard traversal in reading order after the control inserts new items.
+      if (firstNew) firstNew.querySelector('a')?.focus({preventScroll:false});
     });
     portfolioControls.hidden = false;
     renderPortfolio();
