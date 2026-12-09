@@ -254,18 +254,23 @@
   const dock = document.getElementById('mobile-cta');
   const heroActions = document.querySelector('.hero-actions');
   const contact = document.getElementById('contact');
+  const portfolioWorkSection = document.getElementById('work');
   const mobileViewport = window.matchMedia('(max-width: 767px)');
   let formFocused = false;
   const updateDock = () => {
     if (!dock || !heroActions || !contact) return;
     const heroBelowHeader = heroActions.getBoundingClientRect().bottom < 80;
     const contactNotYetReached = contact.getBoundingClientRect().top > window.innerHeight * 0.78;
+    // Do not let the floating inquiry action obscure image, title or project CTAs.
+    const workBounds = portfolioWorkSection?.getBoundingClientRect();
+    const browsingPortfolio = !!workBounds &&
+      workBounds.top < window.innerHeight * 0.9 && workBounds.bottom > 80;
     const menuOpen = menu?.getAttribute('aria-expanded') === 'true';
     const dialogOpen = !!document.querySelector('dialog[open]');
     const vv = window.visualViewport;
     const keyboardOpen = !!vv && vv.height < window.innerHeight * 0.72;
     const show = mobileViewport.matches && heroBelowHeader &&
-      contactNotYetReached && !formFocused && !keyboardOpen && !menuOpen && !dialogOpen;
+      contactNotYetReached && !browsingPortfolio && !formFocused && !keyboardOpen && !menuOpen && !dialogOpen;
     dock.classList.toggle('is-visible', show);
     dock.setAttribute('aria-hidden', String(!show));
     dock.inert = !show;
