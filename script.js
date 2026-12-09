@@ -221,7 +221,7 @@
       const label = portfolioButtons.find(button => button.dataset.portfolioFilter === activeCategory)
         ?.childNodes[0]?.textContent?.trim() || 'projects';
       portfolioResult.textContent = activeCategory === 'all'
-        ? 'Showing ' + shown + ' of ' + matching.length + ' published projects.'
+        ? 'Showing ' + shown + ' of ' + matching.length + ' additional projects.'
         : 'Showing ' + shown + ' of ' + matching.length + ' ' +
           (matching.length === 1 ? 'project' : 'projects') + ' in ' + label + '.';
       const remaining = matching.length - shown;
