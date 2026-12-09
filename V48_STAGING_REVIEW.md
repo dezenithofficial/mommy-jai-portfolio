@@ -43,4 +43,4 @@ Production baseline remains Version 4.7 until explicit approval. Reverting stagi
 - Added as a published creator Reel under **Beyond the Featured Work**, without asserting a paid arrangement, clinical outcome, or testimonial beyond the published caption.
 - Used the verified TikTok video ID for the existing video drawer; canonical post URL opens directly if embedding is unavailable.
 - Brand Stories count is now **12**. Seven existing selected campaigns unchanged; production remains unchanged pending owner review.
-- QA: verify live staging, both desktop and mobile drawer behavior, and source link. TikTok embedding remains third-party controlled.
+- QA completed: live staging responded HTTP 200; the added card opened the correct TikTok player and canonical original link on emulated 390px mobile and 1366px desktop, displayed `03 / 12`, and introduced no horizontal overflow. TikTok playback itself remains third-party controlled.
