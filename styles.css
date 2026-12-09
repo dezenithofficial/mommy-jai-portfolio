@@ -2329,3 +2329,27 @@ body.viewer-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   .campaign-item-featured .campaign-thumb {transition:none!important}
 }
+
+
+/* V4.9.8 QA correction: the authentic 9:16 Bonakid Reel poster must
+   not determine the height of the entire desktop spotlight grid row. */
+@media (min-width:701px) {
+  .campaign-item-featured > .work-card {
+    height:430px;
+    min-height:430px;
+    grid-template-rows:minmax(0,1fr);
+  }
+  .campaign-item-featured > .work-card .work-art {
+    height:430px;
+    min-height:0;
+    max-height:430px;
+    overflow:hidden;
+  }
+  .campaign-item-featured > .work-card .work-art .campaign-thumb {
+    width:100%;
+    height:100%;
+    min-height:0;
+    max-height:430px;
+    object-fit:contain;
+  }
+}
