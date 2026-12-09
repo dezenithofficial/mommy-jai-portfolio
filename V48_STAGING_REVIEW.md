@@ -24,7 +24,7 @@ Preview: https://staging-mobile-ux-v48.mommy-jai-portfolio.pages.dev/
 - Featured Work modal and Brand Stories drawer opened on mobile (390px) and desktop (1440px).
 - Mobile inquiry action appeared after hero when useful, became inert/hidden with both dialogs, and disappeared near the contact section. No JS runtime errors reported by browser test.
 - Reduced-motion emulation at 390px disabled hero entrance without hiding content.
-- Existing 7 selected campaigns and 11 additional brand stories, including Nestlé Cerelac and M2 Veggie Drink, remain linked. Formspree endpoint in DOM unchanged.
+- Existing 7 selected campaigns and (as of December 9, 2026) 12 additional brand stories, including Nestlé Cerelac, M2 Veggie Drink, and White-Clover Dental Clinic, remain linked. Formspree endpoint in DOM unchanged.
 - New staging homepage and privacy page use `noindex, nofollow`. Production retains its own indexable metadata.
 
 ## Release checks and known limits
@@ -35,3 +35,12 @@ Preview: https://staging-mobile-ux-v48.mommy-jai-portfolio.pages.dev/
 
 ## Rollback
 Production baseline remains Version 4.7 until explicit approval. Reverting staging does not affect production.
+
+## December 9, 2026 — White-Clover Dental Clinic story added
+- Source supplied by owner: https://vt.tiktok.com/ZSGJk7kNC/
+- Verified redirect: https://www.tiktok.com/@jai_bentor/video/7714997501610282260
+- TikTok published caption: a Christmas-gift/braces journey featuring her husband, mentioning White-Clover Dental Clinic in Pampanga and encouraging consultation bookings.
+- Added as a published creator Reel under **Beyond the Featured Work**, without asserting a paid arrangement, clinical outcome, or testimonial beyond the published caption.
+- Used the verified TikTok video ID for the existing video drawer; canonical post URL opens directly if embedding is unavailable.
+- Brand Stories count is now **12**. Seven existing selected campaigns unchanged; production remains unchanged pending owner review.
+- QA: verify live staging, both desktop and mobile drawer behavior, and source link. TikTok embedding remains third-party controlled.
