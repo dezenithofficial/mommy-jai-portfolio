@@ -233,9 +233,22 @@
     portfolioButtons.forEach(button => button.addEventListener('click', () => {
       const cat = button.dataset.portfolioFilter;
       if (!portfolioCategories.includes(cat)) return;
+      // If filters are pinned halfway through a long gallery, changing
+      // categories should reveal the new results from their first card.
+      const wasBrowsingResults = portfolioGallery.getBoundingClientRect().top <
+        portfolioControls.getBoundingClientRect().bottom - 6;
       activeCategory = cat;
       visibleLimit = portfolioBatchSize;
       renderPortfolio();
+      if (wasBrowsingResults) {
+        requestAnimationFrame(() => {
+          const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
+          const stickyHeight = portfolioControls.getBoundingClientRect().height;
+          const target = portfolioGallery.getBoundingClientRect().top + window.scrollY -
+            headerHeight - stickyHeight - 12;
+          window.scrollTo({top:Math.max(0,target),behavior:'instant'});
+        });
+      }
     }));
     portfolioMoreButton.addEventListener('click', () => {
       const before = Math.min(matchingCards().length,visibleLimit);
