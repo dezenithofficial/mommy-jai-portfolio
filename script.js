@@ -165,7 +165,7 @@
       '.brand-section .brand-content > .kicker',
       '.brand-section .brand-content > h2',
       '.brand-section .brand-introduction',
-      '.brand-story-links li',
+      '.portfolio-story-item',
       '.brand-section .brand-legal',
       '.contact-heading > *',
       '.inquiry-form'
@@ -190,53 +190,64 @@
   }
 
 
-  // V4.9 — One lightweight category filter spans curated cards and Brand Stories.
-  // Without JS, the entire collection remains readable and the controls stay hidden.
+  // V4.9.1 — One gallery, one category filter and progressive disclosure.
+  // All 18 projects remain present and usable when JavaScript is unavailable.
   const portfolioControls = document.getElementById('portfolio-category-controls');
-  const portfolioFeaturedGroup = document.getElementById('portfolio-featured-group');
-  const portfolioBrandGroup = document.getElementById('brands');
+  const portfolioGallery = document.getElementById('portfolio-unified-gallery');
   const portfolioResult = document.getElementById('portfolio-result-status');
   const portfolioButtons = [...document.querySelectorAll('[data-portfolio-filter]')];
-  const featuredCards = [...document.querySelectorAll('#portfolio-featured-group .campaign-item')];
-  const storyCards = [...document.querySelectorAll('#brands .brand-story-links > li')];
-  const categories = ['all','food-experiences','baby-kids','mom-essentials','personal-care','home-living'];
-  if (portfolioControls && portfolioFeaturedGroup && portfolioBrandGroup && portfolioResult &&
-      portfolioButtons.length === categories.length && featuredCards.length === 6 &&
-      storyCards.length === 12 &&
-      [...featuredCards,...storyCards].every(card => categories.includes(card.dataset.portfolioCategory))) {
-    const applyPortfolioCategory = category => {
-      if (!categories.includes(category)) return;
-      let visibleFeatured = 0;
-      let visibleStories = 0;
-      for (const card of featuredCards) {
-        const match = category === 'all' || card.dataset.portfolioCategory === category;
-        card.hidden = !match;
-        if (match) visibleFeatured++;
-      }
-      for (const story of storyCards) {
-        const match = category === 'all' || story.dataset.portfolioCategory === category;
-        story.hidden = !match;
-        if (match) visibleStories++;
-      }
-      portfolioFeaturedGroup.hidden = visibleFeatured === 0;
-      portfolioBrandGroup.hidden = visibleStories === 0;
+  const portfolioCards = [...document.querySelectorAll('#portfolio-unified-gallery > [data-portfolio-category]')];
+  const portfolioMoreActions = document.getElementById('portfolio-more-actions');
+  const portfolioMoreButton = document.getElementById('portfolio-show-more');
+  const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','personal-care','home-living'];
+  const portfolioBatchSize = 6;
+  if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
+      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 18 &&
+      portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory))) {
+    let activeCategory = 'all';
+    let visibleLimit = portfolioBatchSize;
+    const matchingCards = () => portfolioCards.filter(card =>
+      activeCategory === 'all' || card.dataset.portfolioCategory === activeCategory);
+    const renderPortfolio = () => {
+      const matching = matchingCards();
+      const shown = Math.min(matching.length, visibleLimit);
+      const visibleSet = new Set(matching.slice(0,shown));
+      for (const card of portfolioCards) card.hidden = !visibleSet.has(card);
       for (const button of portfolioButtons) {
-        const selected = button.dataset.portfolioFilter === category;
-        button.setAttribute('aria-pressed', String(selected));
-        button.classList.toggle('is-active', selected);
+        const active = button.dataset.portfolioFilter === activeCategory;
+        button.classList.toggle('is-active',active);
+        button.setAttribute('aria-pressed',String(active));
       }
-      const count = visibleFeatured + visibleStories;
-      const categoryLabel = portfolioButtons.find(button => button.dataset.portfolioFilter === category)
+      const label = portfolioButtons.find(button => button.dataset.portfolioFilter === activeCategory)
         ?.childNodes[0]?.textContent?.trim() || 'projects';
-      portfolioResult.textContent = category === 'all'
-        ? 'Showing all ' + count + ' additional published projects.'
-        : 'Showing ' + count + ' ' + (count === 1 ? 'project' : 'projects') + ' in ' + categoryLabel + '.';
+      portfolioResult.textContent = activeCategory === 'all'
+        ? 'Showing ' + shown + ' of ' + matching.length + ' published projects.'
+        : 'Showing ' + shown + ' of ' + matching.length + ' ' +
+          (matching.length === 1 ? 'project' : 'projects') + ' in ' + label + '.';
+      const remaining = matching.length - shown;
+      portfolioMoreActions.hidden = remaining <= 0;
+      if (remaining > 0) portfolioMoreButton.firstChild.textContent =
+        'Show ' + Math.min(remaining,portfolioBatchSize) + ' more ' +
+        (Math.min(remaining,portfolioBatchSize) === 1 ? 'project ' : 'projects ');
     };
     portfolioButtons.forEach(button => button.addEventListener('click', () => {
-      applyPortfolioCategory(button.dataset.portfolioFilter);
+      const cat = button.dataset.portfolioFilter;
+      if (!portfolioCategories.includes(cat)) return;
+      activeCategory = cat;
+      visibleLimit = portfolioBatchSize;
+      renderPortfolio();
     }));
+    portfolioMoreButton.addEventListener('click', () => {
+      const before = Math.min(matchingCards().length,visibleLimit);
+      visibleLimit += portfolioBatchSize;
+      renderPortfolio();
+      const firstNew = matchingCards()[before];
+      if (firstNew && (portfolioMoreActions.hidden || !portfolioMoreButton.matches(':focus-visible'))) {
+        firstNew.querySelector('a')?.focus({preventScroll:false});
+      }
+    });
     portfolioControls.hidden = false;
-    applyPortfolioCategory('all');
+    renderPortfolio();
   }
 
   // V4.8 compact mobile inquiry action: shown only while useful, hidden for
@@ -377,7 +388,7 @@
   // V4.6 — Brand Stories supports both TikTok and verified Facebook post / Reel embeds.
   // The drawer must never cover or forcibly expire a third-party player.
   const brandDrawer = document.getElementById('brand-story-drawer');
-  const brandStories = [...document.querySelectorAll('.brand-story-links a[data-video-id], .brand-story-links a[data-embed-kind][data-embed-ref]')];
+  const brandStories = [...document.querySelectorAll('.portfolio-story-item a[data-video-id], .portfolio-story-item a[data-embed-kind][data-embed-ref]')];
   if (brandDrawer && typeof brandDrawer.showModal === 'function' && brandStories.length) {
     const brandFrame = document.getElementById('brand-drawer-frame');
     const brandTitle = document.getElementById('brand-drawer-title');
@@ -412,7 +423,7 @@
       return '';
     };
 
-    const visibleBrandStories = () => brandStories.filter(link => !link.closest('li')?.hidden);
+    const visibleBrandStories = () => brandStories.filter(link => !link.closest('.portfolio-story-item')?.hidden);
     const showBrandStory = index => {
       const shown = visibleBrandStories();
       if (index < 0 || index >= shown.length) return;
@@ -420,7 +431,7 @@
       const src = getBrandEmbed(link);
       if (!src) return;
       brandIndex = index;
-      const name = link.querySelector('span')?.textContent?.trim() || 'Brand story';
+      const name = link.querySelector('.portfolio-story-name')?.textContent?.trim() || 'Brand story';
       const platform = link.dataset.videoId ? 'TikTok' : 'Facebook';
       brandTitle.textContent = name;
       brandKicker.textContent = link.dataset.storyType || 'PUBLISHED PRODUCT-EXCHANGE FEATURE';
