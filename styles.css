@@ -1789,3 +1789,203 @@ body.brand-drawer-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   .portfolio-filter {transition:none!important}
 }
+
+
+/* V4.9.1 — One unified Explore More Work gallery.
+   Typography-led covers are deliberately not campaign photos. */
+.portfolio-unified-gallery {
+  align-items:stretch;
+  row-gap:19px;
+}
+.portfolio-unified-gallery > [hidden],
+.portfolio-more-actions[hidden] {display:none!important}
+.portfolio-unified-gallery .campaign-item,
+.portfolio-unified-gallery .portfolio-story-item {
+  min-width:0;
+}
+.portfolio-unified-gallery .campaign-item {align-self:stretch}
+.portfolio-story-item {
+  --poster-bg-1:#f0e0d8;
+  --poster-bg-2:#e2cec6;
+  --poster-accent:#8a5e51;
+  border:1px solid rgba(136,99,85,.12);
+  border-radius:12px;
+  overflow:hidden;
+  background:#fffbf8;
+  box-shadow:0 9px 22px rgba(67,43,36,.035);
+  transition:transform .28s ease, box-shadow .28s ease;
+}
+.portfolio-story-item[data-portfolio-category="baby-kids"] {
+  --poster-bg-1:#f3e3dc;--poster-bg-2:#eddbd0;--poster-accent:#95665b;
+}
+.portfolio-story-item[data-portfolio-category="mom-essentials"] {
+  --poster-bg-1:#eee5df;--poster-bg-2:#ddcfc5;--poster-accent:#846d64;
+}
+.portfolio-story-item[data-portfolio-category="food-experiences"] {
+  --poster-bg-1:#eee4d8;--poster-bg-2:#dfcbba;--poster-accent:#846b56;
+}
+.portfolio-story-item[data-portfolio-category="home-living"] {
+  --poster-bg-1:#eae6df;--poster-bg-2:#d8d4c8;--poster-accent:#74715f;
+}
+.portfolio-story-card {
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+  width:100%;
+  color:inherit;
+  text-decoration:none;
+}
+.portfolio-story-art {
+  min-height:245px;
+  height:245px;
+  padding:22px 22px 20px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(135deg,var(--poster-bg-1),var(--poster-bg-2));
+  color:#3f302b;
+}
+.portfolio-story-art::before {
+  content:"";
+  position:absolute;
+  inset:-55% -45% auto auto;
+  width:105%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.63);
+  box-shadow:0 0 0 23px rgba(255,255,255,.055),0 0 0 64px rgba(255,255,255,.07);
+  pointer-events:none;
+  z-index:-1;
+}
+.portfolio-story-cover-kicker {
+  align-self:flex-start;
+  color:var(--poster-accent);
+  font-family:var(--sans);
+  font-weight:800;
+  font-size:10px;
+  line-height:1.45;
+  letter-spacing:1.3px;
+}
+.portfolio-story-ornament {
+  position:absolute;
+  top:23px;
+  right:25px;
+  font-size:25px;
+  font-weight:400;
+  color:rgba(125,82,70,.43);
+  pointer-events:none;
+}
+.portfolio-story-name {
+  max-width:95%;
+  margin:auto 0;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(35px,3vw,49px);
+  line-height:1.03;
+  letter-spacing:-.033em;
+  overflow-wrap:break-word;
+}
+.portfolio-story-platform {
+  color:var(--poster-accent);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-family:var(--sans);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1.4;
+}
+.portfolio-story-platform > span {font-size:16px}
+.portfolio-story-info {
+  flex:1;
+  min-height:140px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  padding:18px 19px 21px;
+  background:#fffaf6;
+}
+.portfolio-story-info .card-type {font-size:10px;letter-spacing:.7px;line-height:1.5;color:#8e675b}
+.portfolio-story-info p {
+  font-size:13px;
+  line-height:1.58;
+  margin:0;
+  color:#655953;
+}
+.portfolio-story-action {
+  margin-top:auto;
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:750;
+  color:#8e665a;
+}
+.portfolio-story-action > span {font-size:15px}
+.portfolio-story-card:focus-visible {outline:3px solid #966f62;outline-offset:-4px;border-radius:10px}
+@media (hover:hover) and (pointer:fine) {
+  .portfolio-story-item:hover,
+  .portfolio-story-item:focus-within {transform:translateY(-3px);box-shadow:0 18px 36px rgba(65,44,38,.1)}
+  .portfolio-story-card:hover .portfolio-story-action,
+  .portfolio-story-card:focus-visible .portfolio-story-action {text-decoration:underline;text-underline-offset:3px}
+}
+.portfolio-more-actions {
+  text-align:center;
+  margin:24px 0 26px;
+}
+.portfolio-show-more {
+  min-height:47px;
+  border-radius:999px;
+  border:1px solid rgba(141,102,89,.32);
+  background:#fffaf7;
+  padding:11px 22px;
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:13px;
+  color:#745247;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+}
+.portfolio-show-more:hover {background:#f0e2da;border-color:#9e7465}
+.portfolio-show-more:focus-visible {outline:3px solid #946a5e;outline-offset:4px}
+.portfolio-show-more span {font-size:17px;margin-left:10px}
+.portfolio-collection-note {
+  margin:20px 0 24px;
+  font-size:12px;
+  line-height:1.75;
+  color:#776963;
+  max-width:830px;
+}
+.portfolio-unified-gallery .campaign-item[hidden],
+.portfolio-unified-gallery .portfolio-story-item[hidden] {display:none!important}
+@media (max-width:950px) {
+  .portfolio-unified-gallery .portfolio-story-art {height:245px}
+}
+@media (max-width:700px) {
+  .portfolio-unified-gallery {row-gap:16px}
+  .portfolio-story-art {height:185px;min-height:185px;padding:18px}
+  .portfolio-story-name {font-size:clamp(30px,6vw,38px)}
+  .portfolio-story-info {padding:15px 14px 18px;min-height:140px}
+  .portfolio-story-info p {font-size:13px}
+  .portfolio-story-cover-kicker {font-size:9px;letter-spacing:1px}
+  .portfolio-story-platform {font-size:9px;letter-spacing:.5px}
+}
+@media (max-width:540px) {
+  .portfolio-story-art {height:clamp(228px,64vw,274px);min-height:228px;padding:20px}
+  .portfolio-story-name {font-size:clamp(38px,10vw,52px)}
+  .portfolio-story-info {padding:18px 20px 19px;min-height:133px}
+  .portfolio-story-info .card-type {font-size:11px}
+  .portfolio-story-info p {font-size:14px}
+  .portfolio-more-actions {margin:23px 0}
+  .portfolio-show-more {width:min(100%,310px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .portfolio-story-item,.portfolio-show-more {transition:none!important;transform:none!important}
+}
