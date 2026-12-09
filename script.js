@@ -487,8 +487,9 @@
       brandIndex = -1;
     };
     const closeBrandDrawer = () => {
-      // Native close triggers one cleanup event; avoid duplicate async resets.
+      // Unlock scrolling immediately; native close performs the remaining cleanup.
       if (brandDrawer.open) brandDrawer.close();
+      document.body.classList.remove('viewer-open');
     };
     brandStories.forEach((link,index) => {
       link.addEventListener('click',event => {
