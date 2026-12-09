@@ -189,6 +189,56 @@
     }));
   }
 
+
+  // V4.9 — One lightweight category filter spans curated cards and Brand Stories.
+  // Without JS, the entire collection remains readable and the controls stay hidden.
+  const portfolioControls = document.getElementById('portfolio-category-controls');
+  const portfolioFeaturedGroup = document.getElementById('portfolio-featured-group');
+  const portfolioBrandGroup = document.getElementById('brands');
+  const portfolioResult = document.getElementById('portfolio-result-status');
+  const portfolioButtons = [...document.querySelectorAll('[data-portfolio-filter]')];
+  const featuredCards = [...document.querySelectorAll('#portfolio-featured-group .campaign-item')];
+  const storyCards = [...document.querySelectorAll('#brands .brand-story-links > li')];
+  const categories = ['all','food-experiences','baby-kids','mom-essentials','personal-care','home-living'];
+  if (portfolioControls && portfolioFeaturedGroup && portfolioBrandGroup && portfolioResult &&
+      portfolioButtons.length === categories.length && featuredCards.length === 6 &&
+      storyCards.length === 12 &&
+      [...featuredCards,...storyCards].every(card => categories.includes(card.dataset.portfolioCategory))) {
+    const applyPortfolioCategory = category => {
+      if (!categories.includes(category)) return;
+      let visibleFeatured = 0;
+      let visibleStories = 0;
+      for (const card of featuredCards) {
+        const match = category === 'all' || card.dataset.portfolioCategory === category;
+        card.hidden = !match;
+        if (match) visibleFeatured++;
+      }
+      for (const story of storyCards) {
+        const match = category === 'all' || story.dataset.portfolioCategory === category;
+        story.hidden = !match;
+        if (match) visibleStories++;
+      }
+      portfolioFeaturedGroup.hidden = visibleFeatured === 0;
+      portfolioBrandGroup.hidden = visibleStories === 0;
+      for (const button of portfolioButtons) {
+        const selected = button.dataset.portfolioFilter === category;
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('is-active', selected);
+      }
+      const count = visibleFeatured + visibleStories;
+      const categoryLabel = portfolioButtons.find(button => button.dataset.portfolioFilter === category)
+        ?.childNodes[0]?.textContent?.trim() || 'projects';
+      portfolioResult.textContent = category === 'all'
+        ? 'Showing all ' + count + ' additional published projects.'
+        : 'Showing ' + count + ' ' + (count === 1 ? 'project' : 'projects') + ' in ' + categoryLabel + '.';
+    };
+    portfolioButtons.forEach(button => button.addEventListener('click', () => {
+      applyPortfolioCategory(button.dataset.portfolioFilter);
+    }));
+    portfolioControls.hidden = false;
+    applyPortfolioCategory('all');
+  }
+
   // V4.8 compact mobile inquiry action: shown only while useful, hidden for
   // the contact section, keyboard use, open navigation, or any modal viewer.
   const dock = document.getElementById('mobile-cta');
@@ -272,10 +322,12 @@
       return '';
     };
 
+    const visibleProjects = () => projects.filter(project => !project.hidden);
     const display = index => {
-      if (index < 0 || index >= projects.length) return;
+      const shown = visibleProjects();
+      if (index < 0 || index >= shown.length) return;
       active = index;
-      const project = projects[index];
+      const project = shown[index];
       const link = project.querySelector('.work-card');
       const cardTitle = project.querySelector('.card-info h3')?.textContent?.trim() || 'Campaign';
       title.textContent = cardTitle;
@@ -283,9 +335,9 @@
       category.textContent = project.querySelector('.card-type')?.textContent?.trim() || 'Creator work';
       original.href = link.href;
       fallback.href = link.href;
-      count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(projects.length).padStart(2, '0');
+      count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(shown.length).padStart(2, '0');
       previous.disabled = index === 0;
-      next.disabled = index === projects.length - 1;
+      next.disabled = index === shown.length - 1;
       facts.replaceChildren();
       project.querySelectorAll('.campaign-facts > div').forEach(node => facts.appendChild(node.cloneNode(true)));
       frame.src = 'about:blank'; // Stop sound from the previous campaign.
@@ -300,7 +352,7 @@
           if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           origin = link;
-          display(index);
+          display(visibleProjects().indexOf(project));
           if (!viewer.open) viewer.showModal();
           document.body.classList.add('viewer-open');
           close.focus({preventScroll:true});
@@ -360,9 +412,11 @@
       return '';
     };
 
+    const visibleBrandStories = () => brandStories.filter(link => !link.closest('li')?.hidden);
     const showBrandStory = index => {
-      if (index < 0 || index >= brandStories.length) return;
-      const link = brandStories[index];
+      const shown = visibleBrandStories();
+      if (index < 0 || index >= shown.length) return;
+      const link = shown[index];
       const src = getBrandEmbed(link);
       if (!src) return;
       brandIndex = index;
@@ -373,9 +427,9 @@
       brandCaption.textContent = link.dataset.storyCaption || 'A creator-published everyday product story on TikTok.';
       brandOriginal.href = link.href;
       brandFallback.href = link.href;
-      brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(brandStories.length).padStart(2,'0');
+      brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(shown.length).padStart(2,'0');
       brandPrev.disabled = index === 0;
-      brandNext.disabled = index === brandStories.length - 1;
+      brandNext.disabled = index === shown.length - 1;
       brandFrame.src = 'about:blank';
       brandFrame.title = 'Embedded ' + name + ' on ' + platform;
       brandFrame.src = src;
@@ -401,7 +455,7 @@
         if (!getBrandEmbed(link)) return;
         event.preventDefault();
         brandTrigger = link;
-        showBrandStory(index);
+        showBrandStory(visibleBrandStories().indexOf(link));
         brandClose.focus({preventScroll:true});
       });
     });
