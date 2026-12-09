@@ -2122,3 +2122,103 @@ body.viewer-open{overflow:hidden}
     transform:none!important;
   }
 }
+
+
+/* V4.9.6 — Uniform gallery taxonomy and interaction hierarchy:
+   every published card exposes View project and Campaign details, using the
+   same uppercase category vocabulary and aligned disclosure-footer layout. */
+.portfolio-unified-gallery > .campaign-item,
+.portfolio-unified-gallery > .portfolio-story-item {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  align-self:stretch;
+}
+.portfolio-unified-gallery > .campaign-item > .work-card,
+.portfolio-unified-gallery > .portfolio-story-item > .portfolio-story-card {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-height:0;
+  width:100%;
+}
+.portfolio-unified-gallery .portfolio-story-info,
+.portfolio-unified-gallery .campaign-item .card-info {
+  flex:1 1 auto;
+  min-height:182px;
+}
+.portfolio-unified-gallery .portfolio-story-item > .campaign-details,
+.portfolio-unified-gallery .campaign-item > .campaign-details {
+  flex:0 0 auto;
+  margin-top:auto;
+  background:#fffaf7;
+  border-top:1px solid rgba(129,100,88,.15);
+}
+.portfolio-unified-gallery .portfolio-story-item > .campaign-details {
+  border-bottom-left-radius:11px;
+  border-bottom-right-radius:11px;
+}
+.portfolio-unified-gallery .card-type,
+.campaign-item-featured .card-type {
+  display:block;
+  margin:0 0 7px;
+  font-family:var(--sans);
+  font-size:10.5px;
+  line-height:1.5;
+  font-weight:800;
+  color:#926a5e;
+  letter-spacing:.72px;
+  text-transform:uppercase;
+}
+.portfolio-unified-gallery .portfolio-card-action,
+.campaign-item-featured .portfolio-card-action {
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  gap:7px;
+  padding-top:11px;
+  color:#79564a;
+  font-family:var(--sans);
+  font-size:12.5px;
+  line-height:1.45;
+  font-weight:750;
+}
+.portfolio-unified-gallery .portfolio-story-info .portfolio-card-action,
+.portfolio-unified-gallery .campaign-item .card-info .portfolio-card-action {
+  margin-top:auto;
+}
+.portfolio-unified-gallery .campaign-details summary,
+.campaign-item-featured .campaign-details summary {
+  min-height:50px;
+  font-size:13px;
+  font-weight:700;
+}
+.portfolio-unified-gallery .campaign-details .campaign-facts,
+.campaign-item-featured .campaign-details .campaign-facts {
+  font-size:13px;
+}
+.campaign-item-featured .card-info > div {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+}
+.campaign-item-featured .card-info .portfolio-card-action {margin-top:15px}
+@media (max-width:700px) {
+  .portfolio-unified-gallery .card-type,
+  .campaign-item-featured .card-type {
+    font-size:10px;
+    letter-spacing:.5px;
+  }
+  .portfolio-unified-gallery .portfolio-story-info,
+  .portfolio-unified-gallery .campaign-item .card-info {
+    min-height:172px;
+  }
+  .portfolio-unified-gallery .campaign-details summary {font-size:13px}
+}
+@media (max-width:540px) {
+  .portfolio-unified-gallery .portfolio-story-info,
+  .portfolio-unified-gallery .campaign-item .card-info {
+    min-height:164px;
+  }
+}
