@@ -501,8 +501,14 @@
       });
     });
     brandClose.addEventListener('click',closeBrandDrawer);
-    brandPrev.addEventListener('click',() => showBrandStory(brandIndex - 1));
-    brandNext.addEventListener('click',() => showBrandStory(brandIndex + 1));
+    // Navigate from the currently displayed source URL, not a stale index
+    // from a previously closed dialog or a prior filter selection.
+    const currentBrandIndex = () => visibleBrandStories().findIndex(link => link.href === brandOriginal.href);
+    brandPrev.addEventListener('click',() => showBrandStory(currentBrandIndex() - 1));
+    brandNext.addEventListener('click',() => {
+      const current = currentBrandIndex();
+      if (current >= 0) showBrandStory(current + 1);
+    });
     brandDrawer.addEventListener('click',event => {
       if (event.target === brandDrawer) closeBrandDrawer();
     });
