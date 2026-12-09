@@ -1989,3 +1989,107 @@ body.brand-drawer-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   .portfolio-story-item,.portfolio-show-more {transition:none!important;transform:none!important}
 }
+
+
+/* V4.9.2 — Authentic source imagery.
+   All media derives from the linked creator-published post; never substitute stock work.
+   Vertical source images are shown in full, with only the same image softened behind. */
+.portfolio-unified-gallery .portfolio-story-item .portfolio-story-art-photo {
+  display:block;
+  padding:0;
+  height:245px;
+  min-height:245px;
+  background:linear-gradient(130deg,#ddcec5,#e5d9d1);
+  position:relative;
+  overflow:hidden;
+}
+.portfolio-unified-gallery .portfolio-story-art-photo::before {
+  content:"";
+  position:absolute;
+  inset:-20px;
+  width:auto;
+  height:auto;
+  z-index:0;
+  background-image:var(--story-thumb);
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  filter:blur(17px) brightness(.79) saturate(.85);
+  opacity:.78;
+  border:none;
+  border-radius:0;
+  box-shadow:none;
+  aspect-ratio:auto;
+  pointer-events:none;
+}
+.portfolio-story-art-photo .portfolio-story-thumb {
+  position:relative;
+  display:block;
+  z-index:1;
+  height:100%;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+  object-position:center;
+  margin:0 auto;
+}
+.portfolio-story-art-photo .portfolio-story-post-type {
+  position:absolute;
+  bottom:12px;
+  left:13px;
+  z-index:2;
+  padding:7px 10px;
+  border-radius:5px;
+  background:rgba(53,37,33,.79);
+  border:1px solid rgba(255,255,255,.14);
+  color:#fff;
+  font-family:var(--sans);
+  font-weight:750;
+  font-size:10px;
+  line-height:1.3;
+  letter-spacing:.55px;
+}
+.portfolio-story-art-photo .portfolio-story-open-cue {
+  position:absolute;
+  top:12px;
+  right:13px;
+  z-index:2;
+  width:33px;
+  height:33px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(50,37,34,.74);
+  color:#fff;
+  font-size:17px;
+}
+.portfolio-unified-gallery .portfolio-story-info {
+  min-height:180px;
+  gap:9px;
+}
+.portfolio-unified-gallery .portfolio-story-info .portfolio-story-name {
+  margin:0;
+  max-width:100%;
+  font-family:var(--serif);
+  font-size:clamp(25px,2.15vw,30px);
+  line-height:1.12;
+  font-weight:500;
+  letter-spacing:-.028em;
+  color:#402f2a;
+}
+.portfolio-story-info .portfolio-story-action {margin-top:auto}
+@media (max-width:700px) {
+  .portfolio-unified-gallery .portfolio-story-item .portfolio-story-art-photo {height:185px;min-height:185px}
+  .portfolio-unified-gallery .portfolio-story-info {padding:16px 16px 18px;min-height:182px;gap:8px}
+  .portfolio-unified-gallery .portfolio-story-info .portfolio-story-name {font-size:clamp(23px,4vw,28px)}
+}
+@media (max-width:540px) {
+  .portfolio-unified-gallery .portfolio-story-item .portfolio-story-art-photo {height:clamp(228px,64vw,274px);min-height:228px}
+  .portfolio-unified-gallery .portfolio-story-info {min-height:175px;padding:18px 20px 19px}
+  .portfolio-unified-gallery .portfolio-story-info .portfolio-story-name {font-size:clamp(28px,7.5vw,34px)}
+  .portfolio-story-art-photo .portfolio-story-post-type {font-size:10px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .portfolio-story-art-photo .portfolio-story-thumb {transition:none!important;animation:none!important}
+}
