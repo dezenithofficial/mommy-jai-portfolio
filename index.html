@@ -59,8 +59,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.9.2-staging">
-  <script src="script.js?v=2.1.2-staging" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4.9.3-staging">
+  <script src="script.js?v=2.1.3-staging" defer></script>
   <script src="ticker.js?v=1.3.5" defer></script>
 </head>
 <body>
@@ -400,29 +400,30 @@
       <div class="viewer-description"><span class="viewer-category" id="viewer-category"></span><h2 id="viewer-title">Featured campaign</h2><p id="viewer-caption"></p><dl class="viewer-facts" id="viewer-facts"></dl><a id="viewer-original" class="viewer-original" href="#" target="_blank" rel="noopener noreferrer">View original post <span aria-hidden="true">↗︎</span></a><nav class="viewer-controls" aria-label="Browse campaigns"><button type="button" id="viewer-prev">← Previous</button><span id="viewer-count">01 / 06</span><button type="button" id="viewer-next">Next →</button></nav></div>
     </div>
   </dialog>
-  <dialog id="brand-story-drawer" class="brand-drawer" aria-labelledby="brand-drawer-title" aria-describedby="brand-drawer-caption">
-    <div class="brand-drawer-panel">
-      <header class="brand-drawer-header">
-        <span class="brand-drawer-identity">mommy jai<span>.</span><small>/ more brand stories</small></span>
-        <button class="brand-drawer-close" id="brand-drawer-close" type="button" aria-label="Close brand story drawer">Close <span aria-hidden="true">×</span></button>
-      </header>
-      <div class="brand-drawer-content" id="brand-drawer-content">
-        <div class="brand-drawer-context">
-          <p class="brand-drawer-kicker" id="brand-drawer-kicker">PUBLISHED BRAND FEATURE</p>
-          <h2 id="brand-drawer-title">Brand story</h2>
-          <p id="brand-drawer-caption">Published creator work on Facebook or TikTok.</p>
+  <dialog class="campaign-viewer brand-story-viewer" id="brand-story-drawer" aria-labelledby="brand-drawer-title" aria-describedby="brand-drawer-caption">
+    <div class="viewer-top">
+      <span class="viewer-mark">mommy jai. <small>/ published work</small></span>
+      <button type="button" class="viewer-close" id="brand-drawer-close" aria-label="Close published work viewer">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="viewer-body" id="brand-drawer-content">
+      <div class="viewer-media">
+        <div class="viewer-stage" id="brand-drawer-media">
+          <iframe id="brand-drawer-frame" title="Published creator work" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
-        <div class="brand-drawer-embed" id="brand-drawer-media">
-          <iframe id="brand-drawer-frame" title="Published TikTok video" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-        <p class="brand-drawer-note">Facebook and TikTok control whether posts can play inside another website. If a preview is unavailable, <a id="brand-drawer-fallback" href="#" target="_blank" rel="noopener noreferrer">view the original post ↗︎</a>.</p>
-        <a id="brand-drawer-original" class="brand-drawer-original" href="#" target="_blank" rel="noopener noreferrer">View original published post <span aria-hidden="true">↗︎</span></a>
+        <p>Video and photo-post embeds are hosted by Facebook or TikTok. Playback may be restricted by your browser. <a id="brand-drawer-fallback" href="#" target="_blank" rel="noopener noreferrer">View original post ↗︎</a></p>
       </div>
-      <nav class="brand-drawer-navigation" aria-label="Browse more brand stories">
-        <button id="brand-drawer-prev" type="button" aria-label="Previous brand story">← Previous</button>
-        <span id="brand-drawer-count" aria-live="polite">01 / 12</span>
-        <button id="brand-drawer-next" type="button" aria-label="Next brand story">Next →</button>
-      </nav>
+      <div class="viewer-description">
+        <span class="viewer-category" id="brand-drawer-kicker">PUBLISHED CREATOR WORK</span>
+        <h2 id="brand-drawer-title">Brand story</h2>
+        <p class="brand-viewer-caption" id="brand-drawer-caption">Published creator work on Facebook or TikTok.</p>
+        <dl class="viewer-facts" id="brand-drawer-facts"></dl>
+        <a id="brand-drawer-original" class="viewer-original" href="#" target="_blank" rel="noopener noreferrer">View original post <span aria-hidden="true">↗︎</span></a>
+        <nav class="viewer-controls" aria-label="Browse published brand stories">
+          <button id="brand-drawer-prev" type="button" aria-label="Previous published brand story">← Previous</button>
+          <span id="brand-drawer-count" aria-live="polite">01 / 12</span>
+          <button id="brand-drawer-next" type="button" aria-label="Next published brand story">Next →</button>
+        </nav>
+      </div>
     </div>
   </dialog>
   <aside class="mobile-cta" id="mobile-cta" aria-label="Quick collaboration inquiry" aria-hidden="true" inert>
