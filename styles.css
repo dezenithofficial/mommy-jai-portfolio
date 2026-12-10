@@ -2825,3 +2825,142 @@ body.viewer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce) {
   .portfolio-social-links a {transition:none!important;transform:none!important;}
 }
+
+
+/* V5.0.8 — Editorial polish, no rebrand.
+   Typography, media presentation, surface depth and intentional interactions.
+   Original creator images remain uncropped (contain, source-faithful).
+   Desktop retains the approved 3+6 initial card arrangement. */
+:root {
+  --mj-editorial-ink:#40332e;
+  --mj-editorial-muted:#685b54;
+  --mj-editorial-edge:rgba(120,86,74,.16);
+  --mj-editorial-focus:#976b5e;
+  --mj-editorial-ease:cubic-bezier(.2,.65,.2,1);
+}
+.work-section .campaign-gallery-heading > p,
+.work-section .portfolio-track-heading .portfolio-track-description,
+.work-section .work-footnote,
+.services-section .section-heading > p,
+.about-section p,
+.contact-section .contact-copy > p {
+  color:var(--mj-editorial-muted);
+  line-height:1.72;
+}
+.work-section .portfolio-unified-gallery .portfolio-story-info p,
+.work-section .portfolio-unified-gallery .campaign-item .card-info p {
+  color:#62534d;
+  line-height:1.62;
+}
+.work-section .portfolio-track-heading .portfolio-track-title {
+  letter-spacing:-.02em;
+}
+.work-section .portfolio-track-heading .portfolio-track-eyebrow,
+.work-section .campaign-gallery-heading .kicker {
+  letter-spacing:1.1px;
+}
+#portfolio-unified-gallery.work-grid.work-gallery {
+  row-gap:clamp(17px,1.55vw,24px);
+}
+#portfolio-unified-gallery > .campaign-item,
+#portfolio-unified-gallery > .portfolio-story-item {
+  border:1px solid var(--mj-editorial-edge);
+  border-radius:14px;
+  box-shadow:0 7px 23px rgba(66,45,38,.043);
+  transition:box-shadow .24s var(--mj-editorial-ease),transform .24s var(--mj-editorial-ease),border-color .24s var(--mj-editorial-ease);
+}
+#portfolio-unified-gallery .portfolio-story-art-photo,
+#portfolio-unified-gallery .work-art.gogi-photo,
+.campaign-item-featured .work-art-photo {
+  background-color:#eadbd2;
+}
+#portfolio-unified-gallery .portfolio-story-item .portfolio-story-art-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,250,246,.16);
+}
+#portfolio-unified-gallery .portfolio-story-art-photo .portfolio-story-thumb {
+  filter:none;
+  image-rendering:auto;
+  transition:transform .24s var(--mj-editorial-ease);
+}
+/* Accessible, cohesive actions: the entire footer remains the hit target. */
+#portfolio-unified-gallery .portfolio-project-footer,
+.campaign-item-featured > .portfolio-project-footer {
+  border-top-color:var(--mj-editorial-edge);
+  background:linear-gradient(115deg,#f5ebe4,#f1e2d9);
+}
+#portfolio-unified-gallery .portfolio-project-open,
+.campaign-item-featured .portfolio-project-open {
+  color:#69483e;
+  font-size:13px;
+  font-weight:750;
+  min-height:46px;
+}
+#portfolio-unified-gallery .campaign-details summary,
+.campaign-item-featured .campaign-details summary {
+  color:#674d44;
+}
+#portfolio-unified-gallery .portfolio-filter:focus-visible,
+#portfolio-unified-gallery .portfolio-project-open:focus-visible,
+.portfolio-browse-region .portfolio-filter:focus-visible,
+.portfolio-social-links a:focus-visible,
+.campaign-item-featured .portfolio-project-open:focus-visible {
+  outline:3px solid var(--mj-editorial-focus);
+  outline-offset:3px;
+}
+.portfolio-browse-region .portfolio-filter {min-height:44px;}
+@media (hover:hover) and (pointer:fine) {
+  #portfolio-unified-gallery > .campaign-item:hover,
+  #portfolio-unified-gallery > .portfolio-story-item:hover {
+    border-color:rgba(130,91,77,.28);
+    box-shadow:0 14px 33px rgba(66,45,38,.078);
+    transform:translateY(-2px);
+  }
+  #portfolio-unified-gallery .portfolio-story-card:hover .portfolio-story-thumb {
+    transform:scale(1.012);
+  }
+}
+@media (max-width:700px) {
+  /* Fewer initial cards reduce the long-scroll cost on phones.
+     Keep readable card text; tighten only excess decorative whitespace. */
+  .work-section .portfolio-track-heading .portfolio-track-description {font-size:13px;}
+  .work-section .portfolio-unified-gallery .portfolio-story-info,
+  .work-section .portfolio-unified-gallery .campaign-item .card-info {
+    min-height:0;
+  }
+  .work-section .portfolio-unified-gallery .portfolio-story-info {
+    padding:16px 18px 18px;
+    gap:8px;
+  }
+  .work-section .portfolio-unified-gallery .portfolio-story-info .portfolio-story-name {
+    font-size:clamp(27px,7.1vw,33px);
+    line-height:1.14;
+  }
+  .work-section .portfolio-unified-gallery .portfolio-story-info p {font-size:13.5px;}
+  .work-section .portfolio-track-heading .portfolio-track-description {line-height:1.65;}
+  #portfolio-unified-gallery.work-grid.work-gallery {row-gap:17px;}
+  .portfolio-browse-region .portfolio-result-status {font-size:12.5px;}
+  .services-section {padding-top:76px;padding-bottom:82px;}
+  .about-section {padding-top:78px;padding-bottom:80px;}
+  .contact-section {padding-top:78px;padding-bottom:82px;}
+}
+@media (max-width:540px) {
+  #portfolio-unified-gallery .portfolio-story-item .portfolio-story-art-photo,
+  #portfolio-unified-gallery .campaign-item .work-art.gogi-photo {
+    height:clamp(228px,64vw,274px);
+    min-height:228px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #portfolio-unified-gallery > .campaign-item,
+  #portfolio-unified-gallery > .portfolio-story-item,
+  #portfolio-unified-gallery .portfolio-story-art-photo .portfolio-story-thumb {
+    transition:none!important;
+    animation:none!important;
+    transform:none!important;
+  }
+}
