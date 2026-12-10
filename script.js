@@ -206,7 +206,7 @@
   // default; category-specific views retain their existing six-card batch.
   const portfolioAllInitialVisible = 8;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
-      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 18 &&
+      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 23 &&
       portfolioTrackHeadings.length === 2 &&
       portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
         ['experiences','products'].includes(card.dataset.portfolioTrack))) {
