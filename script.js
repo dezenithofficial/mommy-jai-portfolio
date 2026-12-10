@@ -197,13 +197,16 @@
   const portfolioResult = document.getElementById('portfolio-result-status');
   const portfolioButtons = [...document.querySelectorAll('[data-portfolio-filter]')];
   const portfolioCards = [...document.querySelectorAll('#portfolio-unified-gallery > [data-portfolio-category]')];
+  const portfolioTrackHeadings = portfolioGallery ? [...portfolioGallery.querySelectorAll('[data-portfolio-track-heading]')] : [];
   const portfolioMoreActions = document.getElementById('portfolio-more-actions');
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
   const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','personal-care','home-living'];
   const portfolioBatchSize = 6;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
       portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 18 &&
-      portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory))) {
+      portfolioTrackHeadings.length === 2 &&
+      portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
+        ['experiences','products'].includes(card.dataset.portfolioTrack))) {
     let activeCategory = 'all';
     let visibleLimit = portfolioBatchSize;
     const matchingCards = () => portfolioCards.filter(card =>
@@ -213,6 +216,11 @@
       const shown = Math.min(matching.length, visibleLimit);
       const visibleSet = new Set(matching.slice(0,shown));
       for (const card of portfolioCards) card.hidden = !visibleSet.has(card);
+      // Hide empty portfolio sections when the chosen category has no matches.
+      for (const heading of portfolioTrackHeadings) {
+        heading.hidden = !matching.slice(0, shown).some(card =>
+          card.dataset.portfolioTrack === heading.dataset.portfolioTrackHeading);
+      }
       for (const button of portfolioButtons) {
         const active = button.dataset.portfolioFilter === activeCategory;
         button.classList.toggle('is-active',active);
