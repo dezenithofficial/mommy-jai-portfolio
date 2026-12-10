@@ -333,6 +333,7 @@
     const category = document.getElementById('viewer-category');
     const facts = document.getElementById('viewer-facts');
     const original = document.getElementById('viewer-original');
+    const companion = document.getElementById('viewer-companion');
     const fallback = document.getElementById('viewer-fallback');
     const close = document.getElementById('viewer-close');
     const previous = document.getElementById('viewer-prev');
@@ -371,6 +372,15 @@
       category.textContent = project.querySelector('.card-type')?.textContent?.trim() || 'Creator work';
       original.href = link.href;
       fallback.href = link.href;
+      // Project-specific companion media stays accessible without duplicating
+      // the project-opening link inside Campaign details. Reset on every change.
+      const companionPost = project.dataset.companionPost || '';
+      const trustedCompanion = /^https:\/\/www\.facebook\.com\/share\/p\/[a-zA-Z0-9]+\/$/.test(companionPost);
+      if (companion) {
+        companion.hidden = !trustedCompanion;
+        if (trustedCompanion) companion.href = companionPost;
+        else companion.removeAttribute('href');
+      }
       count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(shown.length).padStart(2, '0');
       previous.disabled = index === 0;
       next.disabled = index === shown.length - 1;
@@ -383,8 +393,7 @@
     };
 
     projects.forEach((project,index) => {
-      [project.querySelector('.work-card'),project.querySelector('.case-source'),
-        project.querySelector('.portfolio-project-open')].forEach(link => {
+      [project.querySelector('.work-card'),project.querySelector('.portfolio-project-open')].forEach(link => {
         link?.addEventListener('click', event => {
           if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
