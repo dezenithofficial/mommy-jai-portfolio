@@ -2622,3 +2622,11 @@ body.viewer-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   #viewer-companion.viewer-companion {animation:none!important;transition:none!important}
 }
+
+/* Match width and hit area of original and companion URLs inside the
+   campaign viewer; solid primary remains visually dominant. */
+#campaign-viewer #viewer-original {
+  display:flex;
+  width:100%;
+  min-height:47px;
+}
