@@ -383,7 +383,8 @@
     };
 
     projects.forEach((project,index) => {
-      [project.querySelector('.work-card'),project.querySelector('.case-source')].forEach(link => {
+      [project.querySelector('.work-card'),project.querySelector('.case-source'),
+        project.querySelector('.portfolio-project-open')].forEach(link => {
         link?.addEventListener('click', event => {
           if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
@@ -517,14 +518,19 @@
       if (brandDrawer.open) brandDrawer.close();
       document.body.classList.remove('viewer-open');
     };
-    brandStories.forEach((link,index) => {
-      link.addEventListener('click',event => {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        if (!getBrandEmbed(link)) return;
-        event.preventDefault();
-        brandTrigger = link;
-        showBrandStory(visibleBrandStories().indexOf(link));
-        brandClose.focus({preventScroll:true});
+    brandStories.forEach(link => {
+      // Both the artwork and the footer open the same verified source.
+      // Store the actual clicked element so closing restores correct focus.
+      const footer = link.closest('.portfolio-story-item')?.querySelector('.portfolio-project-open');
+      [link, footer].forEach(trigger => {
+        trigger?.addEventListener('click',event => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (!getBrandEmbed(link)) return;
+          event.preventDefault();
+          brandTrigger = trigger;
+          showBrandStory(visibleBrandStories().indexOf(link));
+          brandClose.focus({preventScroll:true});
+        });
       });
     });
     brandClose.addEventListener('click',closeBrandDrawer);
