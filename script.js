@@ -202,13 +202,16 @@
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
   const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','health-personal-care','home-living'];
   const portfolioBatchSize = 6;
+  // Keep two experience projects + two full product rows (6) visible by
+  // default; category-specific views retain their existing six-card batch.
+  const portfolioAllInitialVisible = 8;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
       portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 18 &&
       portfolioTrackHeadings.length === 2 &&
       portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
         ['experiences','products'].includes(card.dataset.portfolioTrack))) {
     let activeCategory = 'all';
-    let visibleLimit = portfolioBatchSize;
+    let visibleLimit = portfolioAllInitialVisible;
     const matchingCards = () => portfolioCards.filter(card =>
       activeCategory === 'all' || card.dataset.portfolioCategory === activeCategory);
     const renderPortfolio = () => {
@@ -246,7 +249,7 @@
       const wasBrowsingResults = portfolioGallery.getBoundingClientRect().top <
         portfolioControls.getBoundingClientRect().bottom - 6;
       activeCategory = cat;
-      visibleLimit = portfolioBatchSize;
+      visibleLimit = activeCategory === 'all' ? portfolioAllInitialVisible : portfolioBatchSize;
       renderPortfolio();
       if (wasBrowsingResults) {
         requestAnimationFrame(() => {
