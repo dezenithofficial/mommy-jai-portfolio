@@ -200,7 +200,7 @@
   const portfolioTrackHeadings = portfolioGallery ? [...portfolioGallery.querySelectorAll('[data-portfolio-track-heading]')] : [];
   const portfolioMoreActions = document.getElementById('portfolio-more-actions');
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
-  const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','personal-care','home-living'];
+  const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','health-personal-care','home-living'];
   const portfolioBatchSize = 6;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
       portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 18 &&
