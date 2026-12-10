@@ -2422,3 +2422,33 @@ body.viewer-open{overflow:hidden}
   .portfolio-track-heading .portfolio-track-description {max-width:490px;font-size:12.5px}
   .portfolio-unified-gallery > .portfolio-track-heading-product {margin-top:15px}
 }
+
+
+/* V4.9.9 visual QA: use the available width intentionally.
+   Two experience cards fill the row; product stories retain three columns.
+   Six-column parent grid provides equal subdivision without nested galleries. */
+.portfolio-unified-gallery {
+  grid-template-columns:repeat(6,minmax(0,1fr));
+}
+.portfolio-unified-gallery > .campaign-item,
+.portfolio-unified-gallery > .portfolio-story-item {
+  grid-column:span 2;
+}
+.portfolio-unified-gallery > [data-portfolio-track="experiences"] {
+  grid-column:span 3;
+}
+.portfolio-unified-gallery > .portfolio-track-heading {
+  grid-column:1 / -1;
+}
+@media(max-width:1000px) {
+  .portfolio-unified-gallery > .campaign-item,
+  .portfolio-unified-gallery > .portfolio-story-item {
+    grid-column:span 3;
+  }
+}
+@media(max-width:540px) {
+  .portfolio-unified-gallery > .campaign-item,
+  .portfolio-unified-gallery > .portfolio-story-item {
+    grid-column:span 6;
+  }
+}
