@@ -202,16 +202,19 @@
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
   const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','health-personal-care','home-living'];
   const portfolioBatchSize = 6;
-  // Keep three experience projects + two full product rows (6) visible by
-  // default; category-specific views retain their existing six-card batch.
-  const portfolioAllInitialVisible = 9;
+  // Preserve the curated desktop opening (3 experiences + 6 products).
+  // On phones, begin with 3 experiences + 3 products so the visitor can
+  // reach services sooner; explicit Show More always remains six per click.
+  const initialAllVisible = () =>
+    window.matchMedia('(max-width: 700px)').matches ? 6 : 9;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
       portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 24 &&
       portfolioTrackHeadings.length === 2 &&
       portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
         ['experiences','products'].includes(card.dataset.portfolioTrack))) {
     let activeCategory = 'all';
-    let visibleLimit = portfolioAllInitialVisible;
+    let visibleLimit = initialAllVisible();
+    let userExpandedGallery = false;
     const matchingCards = () => portfolioCards.filter(card =>
       activeCategory === 'all' || card.dataset.portfolioCategory === activeCategory);
     const renderPortfolio = () => {
@@ -249,7 +252,8 @@
       const wasBrowsingResults = portfolioGallery.getBoundingClientRect().top <
         portfolioControls.getBoundingClientRect().bottom - 6;
       activeCategory = cat;
-      visibleLimit = activeCategory === 'all' ? portfolioAllInitialVisible : portfolioBatchSize;
+      userExpandedGallery = false;
+      visibleLimit = activeCategory === 'all' ? initialAllVisible() : portfolioBatchSize;
       renderPortfolio();
       if (wasBrowsingResults) {
         requestAnimationFrame(() => {
@@ -263,12 +267,23 @@
     }));
     portfolioMoreButton.addEventListener('click', () => {
       const before = Math.min(matchingCards().length,visibleLimit);
+      userExpandedGallery = true;
       visibleLimit += portfolioBatchSize;
       renderPortfolio();
       const firstNew = matchingCards()[before];
       // Keep keyboard traversal in reading order after the control inserts new items.
       if (firstNew) firstNew.querySelector('a')?.focus({preventScroll:false});
     });
+    // Resizing an unexpanded All Categories view updates the tailored opening;
+    // never collapse content the visitor deliberately revealed.
+    window.addEventListener('resize', () => {
+      if (activeCategory !== 'all' || userExpandedGallery) return;
+      const newLimit = initialAllVisible();
+      if (visibleLimit !== newLimit) {
+        visibleLimit = newLimit;
+        renderPortfolio();
+      }
+    }, {passive:true});
     portfolioControls.hidden = false;
     renderPortfolio();
   }
