@@ -15,6 +15,25 @@
     }));
   }
   document.getElementById('year').textContent = String(new Date().getFullYear());
+  // Editorial poster loading: a short opacity settle for genuine published
+  // covers. Never hide images behind JS; failed loads retain normal fallback.
+  const editorialPosters = document.querySelectorAll(
+    '.campaign-item-featured .campaign-thumb, ' +
+    '#portfolio-unified-gallery .portfolio-story-thumb, ' +
+    '#portfolio-unified-gallery .campaign-thumb, ' +
+    '#portfolio-unified-gallery .gogi-photo-img'
+  );
+  editorialPosters.forEach(image => {
+    if (image.complete && image.naturalWidth > 0) return;
+    image.classList.add('poster-pending');
+    const settle = () => image.classList.remove('poster-pending');
+    image.addEventListener('load', settle, {once:true});
+    image.addEventListener('error', settle, {once:true});
+    // Some previously loaded images may complete between the first check and
+    // listener registration; do not leave them artificially subdued.
+    if (image.complete) settle();
+  });
+
   const form = document.getElementById('inquiry-form');
   const status = document.getElementById('form-status');
   const submitButton = form?.querySelector('.submit-button');
@@ -131,7 +150,7 @@
   if (mediumField) mediumField.value = campaignTag(campaignParams.get('utm_medium')) || 'unspecified';
   if (campaignField) campaignField.value = campaignTag(campaignParams.get('utm_campaign')) || 'not tagged';
 
-  // V4.7 — Soft Cinematic Editorial motion.
+  // V4.8 — Refined Soft Cinematic Editorial motion.
   // Content remains visible without JS, in unsupported browsers, and for reduced motion.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar = document.querySelector('.scroll-progress span');
@@ -165,7 +184,7 @@
       '.brand-section .brand-content > .kicker',
       '.brand-section .brand-content > h2',
       '.brand-section .brand-introduction',
-      '.brand-story-links li',
+      '.portfolio-story-item',
       '.brand-section .brand-legal',
       '.contact-heading > *',
       '.inquiry-form'
@@ -173,7 +192,7 @@
     const items = [...document.querySelectorAll(selector)];
     items.forEach((el, i) => {
       el.classList.add('reveal-item');
-      el.style.setProperty('--mj-reveal-delay', (i % 3) * 65 + 'ms');
+      el.style.setProperty('--mj-reveal-delay', (i % 3) * 45 + 'ms');
     });
     document.body.classList.add('js-motion');
     const observer = new IntersectionObserver(entries => {
@@ -189,22 +208,127 @@
     }));
   }
 
-  // Context-aware mobile conversion dock. Only appears when the hero CTA has
-  // scrolled out, and disappears near the contact form or while using inputs.
+
+  // V4.9.1 — One gallery, one category filter and progressive disclosure.
+  // All 18 projects remain present and usable when JavaScript is unavailable.
+  const portfolioControls = document.getElementById('portfolio-category-controls');
+  const portfolioGallery = document.getElementById('portfolio-unified-gallery');
+  const portfolioResult = document.getElementById('portfolio-result-status');
+  const portfolioButtons = [...document.querySelectorAll('[data-portfolio-filter]')];
+  const portfolioCards = [...document.querySelectorAll('#portfolio-unified-gallery > [data-portfolio-category]')];
+  const portfolioTrackHeadings = portfolioGallery ? [...portfolioGallery.querySelectorAll('[data-portfolio-track-heading]')] : [];
+  const portfolioMoreActions = document.getElementById('portfolio-more-actions');
+  const portfolioMoreButton = document.getElementById('portfolio-show-more');
+  const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','health-personal-care','home-living'];
+  const portfolioBatchSize = 6;
+  // Preserve the curated desktop opening (3 experiences + 6 products).
+  // On phones, begin with 3 experiences + 3 products so the visitor can
+  // reach services sooner; explicit Show More always remains six per click.
+  const initialAllVisible = () =>
+    window.matchMedia('(max-width: 700px)').matches ? 6 : 9;
+  if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
+      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 24 &&
+      portfolioTrackHeadings.length === 2 &&
+      portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
+        ['experiences','products'].includes(card.dataset.portfolioTrack))) {
+    let activeCategory = 'all';
+    let visibleLimit = initialAllVisible();
+    let userExpandedGallery = false;
+    const matchingCards = () => portfolioCards.filter(card =>
+      activeCategory === 'all' || card.dataset.portfolioCategory === activeCategory);
+    const renderPortfolio = () => {
+      const matching = matchingCards();
+      const shown = Math.min(matching.length, visibleLimit);
+      const visibleSet = new Set(matching.slice(0,shown));
+      for (const card of portfolioCards) card.hidden = !visibleSet.has(card);
+      // Hide empty portfolio sections when the chosen category has no matches.
+      for (const heading of portfolioTrackHeadings) {
+        heading.hidden = !matching.slice(0, shown).some(card =>
+          card.dataset.portfolioTrack === heading.dataset.portfolioTrackHeading);
+      }
+      for (const button of portfolioButtons) {
+        const active = button.dataset.portfolioFilter === activeCategory;
+        button.classList.toggle('is-active',active);
+        button.setAttribute('aria-pressed',String(active));
+      }
+      const label = portfolioButtons.find(button => button.dataset.portfolioFilter === activeCategory)
+        ?.childNodes[0]?.textContent?.trim() || 'projects';
+      portfolioResult.textContent = activeCategory === 'all'
+        ? 'Showing ' + shown + ' of ' + matching.length + ' additional projects.'
+        : 'Showing ' + shown + ' of ' + matching.length + ' ' +
+          (matching.length === 1 ? 'project' : 'projects') + ' in ' + label + '.';
+      const remaining = matching.length - shown;
+      portfolioMoreActions.hidden = remaining <= 0;
+      if (remaining > 0) portfolioMoreButton.firstChild.textContent =
+        'Show ' + Math.min(remaining,portfolioBatchSize) + ' more ' +
+        (Math.min(remaining,portfolioBatchSize) === 1 ? 'project ' : 'projects ');
+    };
+    portfolioButtons.forEach(button => button.addEventListener('click', () => {
+      const cat = button.dataset.portfolioFilter;
+      if (!portfolioCategories.includes(cat)) return;
+      // If filters are pinned halfway through a long gallery, changing
+      // categories should reveal the new results from their first card.
+      const wasBrowsingResults = portfolioGallery.getBoundingClientRect().top <
+        portfolioControls.getBoundingClientRect().bottom - 6;
+      activeCategory = cat;
+      userExpandedGallery = false;
+      visibleLimit = activeCategory === 'all' ? initialAllVisible() : portfolioBatchSize;
+      renderPortfolio();
+      if (wasBrowsingResults) {
+        requestAnimationFrame(() => {
+          const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 0;
+          const stickyHeight = portfolioControls.getBoundingClientRect().height;
+          const target = portfolioGallery.getBoundingClientRect().top + window.scrollY -
+            headerHeight - stickyHeight - 12;
+          window.scrollTo({top:Math.max(0,target),behavior:'instant'});
+        });
+      }
+    }));
+    portfolioMoreButton.addEventListener('click', () => {
+      const before = Math.min(matchingCards().length,visibleLimit);
+      userExpandedGallery = true;
+      visibleLimit += portfolioBatchSize;
+      renderPortfolio();
+      const firstNew = matchingCards()[before];
+      // Keep keyboard traversal in reading order after the control inserts new items.
+      if (firstNew) firstNew.querySelector('a')?.focus({preventScroll:false});
+    });
+    // Resizing an unexpanded All Categories view updates the tailored opening;
+    // never collapse content the visitor deliberately revealed.
+    window.addEventListener('resize', () => {
+      if (activeCategory !== 'all' || userExpandedGallery) return;
+      const newLimit = initialAllVisible();
+      if (visibleLimit !== newLimit) {
+        visibleLimit = newLimit;
+        renderPortfolio();
+      }
+    }, {passive:true});
+    portfolioControls.hidden = false;
+    renderPortfolio();
+  }
+
+  // V4.8 compact mobile inquiry action: shown only while useful, hidden for
+  // the contact section, keyboard use, open navigation, or any modal viewer.
   const dock = document.getElementById('mobile-cta');
   const heroActions = document.querySelector('.hero-actions');
   const contact = document.getElementById('contact');
+  const portfolioWorkSection = document.getElementById('work');
   const mobileViewport = window.matchMedia('(max-width: 767px)');
   let formFocused = false;
   const updateDock = () => {
     if (!dock || !heroActions || !contact) return;
     const heroBelowHeader = heroActions.getBoundingClientRect().bottom < 80;
     const contactNotYetReached = contact.getBoundingClientRect().top > window.innerHeight * 0.78;
+    // Do not let the floating inquiry action obscure image, title or project CTAs.
+    const workBounds = portfolioWorkSection?.getBoundingClientRect();
+    const browsingPortfolio = !!workBounds &&
+      workBounds.top < window.innerHeight * 0.9 && workBounds.bottom > 80;
     const menuOpen = menu?.getAttribute('aria-expanded') === 'true';
+    const dialogOpen = !!document.querySelector('dialog[open]');
     const vv = window.visualViewport;
     const keyboardOpen = !!vv && vv.height < window.innerHeight * 0.72;
     const show = mobileViewport.matches && heroBelowHeader &&
-      contactNotYetReached && !formFocused && !keyboardOpen && !menuOpen;
+      contactNotYetReached && !browsingPortfolio && !document.querySelector('.services-section, .about-section, .social-discovery')?.matches(':focus-within') && ![...document.querySelectorAll('.services-section, .about-section, .social-discovery')].some(section => { const r=section.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }) && !formFocused && !keyboardOpen && !menuOpen && !dialogOpen;
     dock.classList.toggle('is-visible', show);
     dock.setAttribute('aria-hidden', String(!show));
     dock.inert = !show;
@@ -228,8 +352,25 @@
   window.addEventListener('resize', updateDock);
   window.visualViewport?.addEventListener('resize', updateDock);
   mobileViewport.addEventListener?.('change', updateDock);
+  // Modal dialogs toggle the dock even if they are opened by keyboard or script.
+  if (typeof MutationObserver !== 'undefined') {
+    const dialogObserver = new MutationObserver(updateDock);
+    document.querySelectorAll('dialog').forEach(dialog =>
+      dialogObserver.observe(dialog, { attributes:true, attributeFilter:['open'] }));
+  }
   requestAnimationFrame(updateDock);
 
+  // Preserve the authentic poster behind the official embed. Cross-origin
+  // playback readiness cannot be inferred from iframe load alone.
+  const setViewerPoster = (frame, card) => {
+    const poster = frame.parentElement.querySelector('.viewer-poster');
+    const source = card?.querySelector('.campaign-thumb, .portfolio-story-thumb, .gogi-photo-img, .work-art img');
+    if (!poster) return;
+    const url = source?.currentSrc || source?.src;
+    poster.hidden = !url;
+    if (url) poster.src = url;
+    else poster.removeAttribute('src');
+  };
   // In-page featured campaign viewer (V1.4). Loads official embeds only after click.
   const viewer = document.getElementById('campaign-viewer');
   const projects = [...document.querySelectorAll('.campaign-item[data-embed-kind]')];
@@ -240,6 +381,7 @@
     const category = document.getElementById('viewer-category');
     const facts = document.getElementById('viewer-facts');
     const original = document.getElementById('viewer-original');
+    const companion = document.getElementById('viewer-companion');
     const fallback = document.getElementById('viewer-fallback');
     const close = document.getElementById('viewer-close');
     const previous = document.getElementById('viewer-prev');
@@ -265,10 +407,12 @@
       return '';
     };
 
+    const visibleProjects = () => projects.filter(project => !project.hidden);
     const display = index => {
-      if (index < 0 || index >= projects.length) return;
+      const shown = visibleProjects();
+      if (index < 0 || index >= shown.length) return;
       active = index;
-      const project = projects[index];
+      const project = shown[index];
       const link = project.querySelector('.work-card');
       const cardTitle = project.querySelector('.card-info h3')?.textContent?.trim() || 'Campaign';
       title.textContent = cardTitle;
@@ -276,11 +420,21 @@
       category.textContent = project.querySelector('.card-type')?.textContent?.trim() || 'Creator work';
       original.href = link.href;
       fallback.href = link.href;
-      count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(projects.length).padStart(2, '0');
+      // Project-specific companion media stays accessible without duplicating
+      // the project-opening link inside Campaign details. Reset on every change.
+      const companionPost = project.dataset.companionPost || '';
+      const trustedCompanion = /^https:\/\/www\.facebook\.com\/share\/p\/[a-zA-Z0-9]+\/$/.test(companionPost);
+      if (companion) {
+        companion.hidden = !trustedCompanion;
+        if (trustedCompanion) companion.href = companionPost;
+        else companion.removeAttribute('href');
+      }
+      count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(shown.length).padStart(2, '0');
       previous.disabled = index === 0;
-      next.disabled = index === projects.length - 1;
+      next.disabled = index === shown.length - 1;
       facts.replaceChildren();
       project.querySelectorAll('.campaign-facts > div').forEach(node => facts.appendChild(node.cloneNode(true)));
+      setViewerPoster(frame, project);
       frame.src = 'about:blank'; // Stop sound from the previous campaign.
       frame.title = 'Embedded ' + cardTitle + ' on ' + (project.dataset.embedKind === 'tiktok' ? 'TikTok' : 'Facebook');
       const src = getEmbed(project);
@@ -288,12 +442,12 @@
     };
 
     projects.forEach((project,index) => {
-      [project.querySelector('.work-card'),project.querySelector('.case-source')].forEach(link => {
+      [project.querySelector('.work-card'),project.querySelector('.portfolio-project-open')].forEach(link => {
         link?.addEventListener('click', event => {
           if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           origin = link;
-          display(index);
+          display(visibleProjects().indexOf(project));
           if (!viewer.open) viewer.showModal();
           document.body.classList.add('viewer-open');
           close.focus({preventScroll:true});
@@ -315,10 +469,10 @@
     });
   }
 
-  // V4.6 — Brand Stories supports both TikTok and verified Facebook post / Reel embeds.
-  // The drawer must never cover or forcibly expire a third-party player.
+  // V4.9.3 — Brand Stories reuse the exact Featured Campaigns modal shell.
+  // Existing Facebook and TikTok sources and category-specific paging remain intact.
   const brandDrawer = document.getElementById('brand-story-drawer');
-  const brandStories = [...document.querySelectorAll('.brand-story-links a[data-video-id], .brand-story-links a[data-embed-kind][data-embed-ref]')];
+  const brandStories = [...document.querySelectorAll('.portfolio-story-item a[data-video-id], .portfolio-story-item a[data-embed-kind][data-embed-ref]')];
   if (brandDrawer && typeof brandDrawer.showModal === 'function' && brandStories.length) {
     const brandFrame = document.getElementById('brand-drawer-frame');
     const brandTitle = document.getElementById('brand-drawer-title');
@@ -331,6 +485,9 @@
     const brandNext = document.getElementById('brand-drawer-next');
     const brandCount = document.getElementById('brand-drawer-count');
     const brandContent = document.getElementById('brand-drawer-content');
+    const brandFacts = document.getElementById('brand-drawer-facts');
+    const brandDescription = brandDrawer.querySelector('.viewer-description');
+    const brandMedia = brandDrawer.querySelector('.viewer-media');
     let brandIndex = -1;
     let brandTrigger = null;
 
@@ -346,67 +503,110 @@
         const route = kind === 'facebook-video' ? 'video.php' : 'post.php';
         const url = new URL('https://www.facebook.com/plugins/' + route);
         url.searchParams.set('href', ref);
-        url.searchParams.set('width', '325');
+        url.searchParams.set('width', '500');
         url.searchParams.set('show_text', kind === 'facebook-post' ? 'true' : 'false');
         return url.toString();
       }
       return '';
     };
 
+    const visibleBrandStories = () => brandStories.filter(link => !link.closest('.portfolio-story-item')?.hidden);
     const showBrandStory = index => {
-      if (index < 0 || index >= brandStories.length) return;
-      const link = brandStories[index];
+      const shown = visibleBrandStories();
+      if (index < 0 || index >= shown.length) return;
+      const link = shown[index];
       const src = getBrandEmbed(link);
       if (!src) return;
       brandIndex = index;
-      const name = link.querySelector('span')?.textContent?.trim() || 'Brand story';
+      const name = link.querySelector('.portfolio-story-name')?.textContent?.trim() || 'Brand story';
       const platform = link.dataset.videoId ? 'TikTok' : 'Facebook';
       brandTitle.textContent = name;
-      brandKicker.textContent = link.dataset.storyType || 'PUBLISHED PRODUCT-EXCHANGE FEATURE';
-      brandCaption.textContent = link.dataset.storyCaption || 'A creator-published everyday product story on TikTok.';
+      const card = link.closest('.portfolio-story-item');
+      const categoryLabel = card?.querySelector('.card-type')?.textContent?.trim() || 'Published creator work';
+      const projectSummary = card?.querySelector('.portfolio-story-info p')?.textContent?.trim() || '';
+      const format = link.dataset.videoId ? 'TikTok video'
+        : link.dataset.embedKind === 'facebook-post' ? 'Facebook photo post' : 'Facebook Reel';
+      const arrangement = link.dataset.storyType || '';
+      brandKicker.textContent = arrangement || categoryLabel;
+      brandCaption.textContent = link.dataset.storyCaption || projectSummary ||
+        'Published creator work on ' + platform + '.';
+      brandFacts.replaceChildren();
+      const addFact = (label, value) => {
+        const item = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        item.append(term, description);
+        brandFacts.appendChild(item);
+      };
+      addFact('Content category', categoryLabel);
+      addFact('Content', projectSummary || format);
+      addFact('Creator role', 'Creator-published ' + format);
+      if (/GIFTED PR/i.test(arrangement)) addFact('Collaboration type', 'Gifted PR');
+      else if (/PRODUCT EXCHANGE/i.test(arrangement)) addFact('Collaboration type', 'Product exchange');
+      else if (/HOSTED EXPERIENCE/i.test(arrangement)) addFact('Collaboration type', 'Hosted experience');
+      else if (/PAID SPONSORSHIP|PAID CAMPAIGN/i.test(arrangement)) addFact('Collaboration type', 'Paid campaign');
       brandOriginal.href = link.href;
       brandFallback.href = link.href;
-      brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(brandStories.length).padStart(2,'0');
+      brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(shown.length).padStart(2,'0');
       brandPrev.disabled = index === 0;
-      brandNext.disabled = index === brandStories.length - 1;
+      brandNext.disabled = index === shown.length - 1;
+      setViewerPoster(brandFrame, card);
       brandFrame.src = 'about:blank';
       brandFrame.title = 'Embedded ' + name + ' on ' + platform;
       brandFrame.src = src;
       if (!brandDrawer.open) brandDrawer.showModal();
-      document.body.classList.add('brand-drawer-open');
+      document.body.classList.add('viewer-open');
       brandContent.scrollTop = 0;
+      if (brandDescription) brandDescription.scrollTop = 0;
+      if (brandMedia) brandMedia.scrollTop = 0;
     };
 
     const resetBrandDrawer = () => {
+      // A delayed close event must never clear a newly reopened viewer.
+      if (brandDrawer.open) return;
       brandFrame.src = 'about:blank';
-      document.body.classList.remove('brand-drawer-open');
+      document.body.classList.remove('viewer-open');
       brandTrigger?.focus({preventScroll:true});
       brandTrigger = null;
       brandIndex = -1;
     };
     const closeBrandDrawer = () => {
+      // Unlock scrolling immediately; native close performs the remaining cleanup.
       if (brandDrawer.open) brandDrawer.close();
-      resetBrandDrawer();
+      document.body.classList.remove('viewer-open');
     };
-    brandStories.forEach((link,index) => {
-      link.addEventListener('click',event => {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        if (!getBrandEmbed(link)) return;
-        event.preventDefault();
-        brandTrigger = link;
-        showBrandStory(index);
-        brandClose.focus({preventScroll:true});
+    brandStories.forEach(link => {
+      // Both the artwork and the footer open the same verified source.
+      // Store the actual clicked element so closing restores correct focus.
+      const footer = link.closest('.portfolio-story-item')?.querySelector('.portfolio-project-open');
+      [link, footer].forEach(trigger => {
+        trigger?.addEventListener('click',event => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (!getBrandEmbed(link)) return;
+          event.preventDefault();
+          brandTrigger = trigger;
+          showBrandStory(visibleBrandStories().indexOf(link));
+          brandClose.focus({preventScroll:true});
+        });
       });
     });
     brandClose.addEventListener('click',closeBrandDrawer);
-    brandPrev.addEventListener('click',() => showBrandStory(brandIndex - 1));
-    brandNext.addEventListener('click',() => showBrandStory(brandIndex + 1));
+    // Navigate from the currently displayed source URL, not a stale index
+    // from a previously closed dialog or a prior filter selection.
+    const currentBrandIndex = () => visibleBrandStories().findIndex(link => link.href === brandOriginal.href);
+    brandPrev.addEventListener('click',() => showBrandStory(currentBrandIndex() - 1));
+    brandNext.addEventListener('click',() => {
+      const current = currentBrandIndex();
+      if (current >= 0) showBrandStory(current + 1);
+    });
     brandDrawer.addEventListener('click',event => {
       if (event.target === brandDrawer) closeBrandDrawer();
     });
     brandDrawer.addEventListener('cancel',() => {
       brandFrame.src = 'about:blank';
-      document.body.classList.remove('brand-drawer-open');
+      document.body.classList.remove('viewer-open');
     });
     brandDrawer.addEventListener('close',resetBrandDrawer);
   }
