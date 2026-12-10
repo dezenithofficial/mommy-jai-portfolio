@@ -328,7 +328,7 @@
     const vv = window.visualViewport;
     const keyboardOpen = !!vv && vv.height < window.innerHeight * 0.72;
     const show = mobileViewport.matches && heroBelowHeader &&
-      contactNotYetReached && !browsingPortfolio && !formFocused && !keyboardOpen && !menuOpen && !dialogOpen;
+      contactNotYetReached && !browsingPortfolio && !document.querySelector('.services-section, .about-section, .social-discovery')?.matches(':focus-within') && ![...document.querySelectorAll('.services-section, .about-section, .social-discovery')].some(section => { const r=section.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }) && !formFocused && !keyboardOpen && !menuOpen && !dialogOpen;
     dock.classList.toggle('is-visible', show);
     dock.setAttribute('aria-hidden', String(!show));
     dock.inert = !show;
@@ -360,6 +360,17 @@
   }
   requestAnimationFrame(updateDock);
 
+  // Preserve the authentic poster behind the official embed. Cross-origin
+  // playback readiness cannot be inferred from iframe load alone.
+  const setViewerPoster = (frame, card) => {
+    const poster = frame.parentElement.querySelector('.viewer-poster');
+    const source = card?.querySelector('.campaign-thumb, .portfolio-story-thumb, .gogi-photo-img, .work-art img');
+    if (!poster) return;
+    const url = source?.currentSrc || source?.src;
+    poster.hidden = !url;
+    if (url) poster.src = url;
+    else poster.removeAttribute('src');
+  };
   // In-page featured campaign viewer (V1.4). Loads official embeds only after click.
   const viewer = document.getElementById('campaign-viewer');
   const projects = [...document.querySelectorAll('.campaign-item[data-embed-kind]')];
@@ -423,6 +434,7 @@
       next.disabled = index === shown.length - 1;
       facts.replaceChildren();
       project.querySelectorAll('.campaign-facts > div').forEach(node => facts.appendChild(node.cloneNode(true)));
+      setViewerPoster(frame, project);
       frame.src = 'about:blank'; // Stop sound from the previous campaign.
       frame.title = 'Embedded ' + cardTitle + ' on ' + (project.dataset.embedKind === 'tiktok' ? 'TikTok' : 'Facebook');
       const src = getEmbed(project);
@@ -540,6 +552,7 @@
       brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(shown.length).padStart(2,'0');
       brandPrev.disabled = index === 0;
       brandNext.disabled = index === shown.length - 1;
+      setViewerPoster(brandFrame, card);
       brandFrame.src = 'about:blank';
       brandFrame.title = 'Embedded ' + name + ' on ' + platform;
       brandFrame.src = src;

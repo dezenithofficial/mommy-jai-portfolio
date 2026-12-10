@@ -3085,3 +3085,25 @@ body.viewer-open{overflow:hidden}
   .work-section .creator-value-card h4::after {display:none;}
   .work-section .creator-value-card p {grid-column:2;font-size:13.5px;line-height:1.6;}
 }
+
+
+/* V5.1.0 — mobile usability and conversion, scoped refinements. */
+.social-discovery .portfolio-social-follow {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);align-items:center;gap:24px;margin:0 0 24px;padding:28px 34px;background:linear-gradient(125deg,#f6ede7,#faf6f2);border:1px solid var(--mj-editorial-edge);border-radius:14px;}
+.filter-swipe-hint {display:none;}
+.viewer-stage {position:relative;isolation:isolate;}
+.viewer-stage .viewer-poster:not([hidden]) {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.viewer-stage iframe {position:relative;z-index:1;background:transparent;}
+@media(max-width:940px){.social-discovery .portfolio-social-follow{grid-template-columns:minmax(0,1fr);gap:16px;}}
+@media(max-width:700px){
+  .filter-swipe-hint {display:flex;justify-content:space-between;align-items:center;margin:0 2px 5px;font-size:11px;font-weight:600;color:var(--mj-editorial-muted);}
+  .portfolio-browse-region .portfolio-filter-list {padding-bottom:5px;}
+  .portfolio-unified-gallery .campaign-details summary {min-height:44px;}
+  .portfolio-unified-gallery .portfolio-project-footer {padding:4px 8px;}
+  .services-grid .service-card {padding:23px 22px;min-height:0;}
+  .services-grid .service-card li {padding-top:5px;padding-bottom:5px;}
+  .social-discovery .portfolio-social-follow {padding:20px 16px;margin-bottom:0;}
+  .social-discovery .portfolio-social-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+  .social-discovery .portfolio-social-links a {width:100%;min-width:0;max-width:none;min-height:44px;padding:8px 5px;gap:3px;justify-content:center;font-size:11px;}
+  .social-discovery .portfolio-social-links a > span:last-child {font-size:12px;}
+  .contact-section {padding-top:48px;}
+}
