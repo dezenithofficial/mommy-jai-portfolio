@@ -2630,3 +2630,66 @@ body.viewer-open{overflow:hidden}
   width:100%;
   min-height:47px;
 }
+
+
+/* V5.0.4 — Portfolio-to-services wayfinding and editorial transition.
+   One accessible text shortcut, no extra section or competing CTA panel. */
+.campaign-gallery-heading > p .portfolio-services-shortcut {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  width:max-content;
+  max-width:100%;
+  min-height:44px;
+  margin-top:9px;
+  padding:9px 2px 9px 0;
+  color:#785144;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:750;
+  line-height:1.45;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+.campaign-gallery-heading .portfolio-services-shortcut > span {
+  flex:0 0 auto;
+  font-size:17px;
+  line-height:1;
+  text-decoration:none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .campaign-gallery-heading .portfolio-services-shortcut:hover {
+    color:#573c32;
+    text-decoration-thickness:2px;
+  }
+}
+.campaign-gallery-heading .portfolio-services-shortcut:focus-visible {
+  outline:3px solid #95695c;
+  outline-offset:4px;
+  border-radius:3px;
+}
+/* The existing Why Work With Jai statement is a quiet transition between
+   evidence and services. Give its divider room to breathe, not a new block. */
+.work-section .creator-value {
+  margin-top:clamp(49px,5.1vw,63px);
+  padding-top:clamp(33px,3.6vw,44px);
+  border-top:1px solid rgba(130,99,89,.25);
+}
+@media (max-width:700px) {
+  .campaign-gallery-heading > p .portfolio-services-shortcut {
+    font-size:13px;
+    margin-top:8px;
+  }
+  .work-section .creator-value {
+    margin-top:40px;
+    padding-top:29px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .campaign-gallery-heading .portfolio-services-shortcut {
+    animation:none!important;
+    transition:none!important;
+  }
+}
