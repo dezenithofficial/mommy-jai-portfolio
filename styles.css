@@ -2587,3 +2587,38 @@ body.viewer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .portfolio-project-footer .portfolio-project-open{transition:none!important;animation:none!important;}
 }
+
+
+/* V5.0.1 — Source links belong in the project viewer, not in the
+   informational disclosure. Companion is secondary and project-specific. */
+.campaign-details .campaign-facts {
+  padding-bottom:19px;
+}
+#viewer-companion[hidden] { display:none!important; }
+#viewer-companion.viewer-companion {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+  min-height:46px;
+  margin-top:10px;
+  padding:11px 16px;
+  border:1px solid rgba(125,91,79,.35);
+  border-radius:6px;
+  background:rgba(255,250,247,.7);
+  color:#79564a;
+  font:700 13px/1.45 var(--sans);
+  text-decoration:none;
+}
+#viewer-companion.viewer-companion:hover {
+  background:#f4e8e1;
+}
+#viewer-companion.viewer-companion:focus-visible {
+  outline:3px solid #93685a;
+  outline-offset:3px;
+}
+#viewer-companion.viewer-companion > span {flex:0 0 auto;font-size:16px}
+@media (prefers-reduced-motion:reduce) {
+  #viewer-companion.viewer-companion {animation:none!important;transition:none!important}
+}
