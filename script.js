@@ -15,6 +15,25 @@
     }));
   }
   document.getElementById('year').textContent = String(new Date().getFullYear());
+  // Editorial poster loading: a short opacity settle for genuine published
+  // covers. Never hide images behind JS; failed loads retain normal fallback.
+  const editorialPosters = document.querySelectorAll(
+    '.campaign-item-featured .campaign-thumb, ' +
+    '#portfolio-unified-gallery .portfolio-story-thumb, ' +
+    '#portfolio-unified-gallery .campaign-thumb, ' +
+    '#portfolio-unified-gallery .gogi-photo-img'
+  );
+  editorialPosters.forEach(image => {
+    if (image.complete && image.naturalWidth > 0) return;
+    image.classList.add('poster-pending');
+    const settle = () => image.classList.remove('poster-pending');
+    image.addEventListener('load', settle, {once:true});
+    image.addEventListener('error', settle, {once:true});
+    // Some previously loaded images may complete between the first check and
+    // listener registration; do not leave them artificially subdued.
+    if (image.complete) settle();
+  });
+
   const form = document.getElementById('inquiry-form');
   const status = document.getElementById('form-status');
   const submitButton = form?.querySelector('.submit-button');
