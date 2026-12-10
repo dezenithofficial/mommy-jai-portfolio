@@ -2460,3 +2460,130 @@ body.viewer-open{overflow:hidden}
 #portfolio-unified-gallery.work-grid.work-gallery {
   grid-template-columns:repeat(6,minmax(0,1fr));
 }
+
+
+/* V5.0.0 — Conversion-first project footer.
+   Every project reads: image + title -> optional details -> primary View project.
+   The original post links are separate evidence controls inside the disclosure. */
+.portfolio-unified-gallery > .campaign-item,
+.portfolio-unified-gallery > .portfolio-story-item,
+.campaign-item-featured {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.portfolio-unified-gallery > .campaign-item > .work-card,
+.portfolio-unified-gallery > .portfolio-story-item > .portfolio-story-card,
+.campaign-item-featured > .work-card {
+  flex:1 1 auto;
+  min-height:0;
+}
+.portfolio-unified-gallery .portfolio-story-info,
+.portfolio-unified-gallery .campaign-item .card-info {
+  min-height:146px;
+}
+.portfolio-unified-gallery .campaign-details,
+.campaign-item-featured > .campaign-details {
+  flex:0 0 auto;
+  margin-top:0;
+}
+.portfolio-project-footer {
+  flex:0 0 auto;
+  margin-top:auto;
+  padding:8px 12px;
+  border-top:1px solid rgba(129,100,88,.18);
+  border-radius:0 0 11px 11px;
+  background:linear-gradient(110deg,#f4e9e2,#f0dfd6);
+}
+.portfolio-project-footer .portfolio-project-open {
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 13px;
+  border:1px solid transparent;
+  border-radius:7px;
+  color:#734c40;
+  background:rgba(255,250,247,.58);
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.08px;
+  line-height:1.45;
+  text-decoration:none;
+  transition:background .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.portfolio-project-footer .portfolio-project-open > span:last-child {
+  flex:0 0 auto;
+  font-size:17px;
+  line-height:1;
+}
+@media(hover:hover) and (pointer:fine){
+  .portfolio-project-footer .portfolio-project-open:hover{
+    color:#583c34;
+    background:#fffaf7;
+    box-shadow:0 3px 12px rgba(66,44,36,.08);
+  }
+}
+.portfolio-project-footer .portfolio-project-open:focus-visible{
+  outline:3px solid #986a5e;
+  outline-offset:2px;
+  background:#fffaf7;
+}
+.campaign-item-featured > .portfolio-project-footer {
+  border-radius:0 0 14px 14px;
+  padding:10px 16px;
+}
+.campaign-source-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  column-gap:16px;
+  row-gap:10px;
+  margin:5px 0 15px;
+}
+.campaign-details .campaign-source-links > .case-source,
+.campaign-details .campaign-source-links > .case-companion-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:0 1 auto;
+  gap:8px;
+  min-height:44px;
+  min-width:0;
+  margin:0;
+  padding:8px 0;
+  border:0;
+  color:#79564a;
+  font:700 12.5px/1.4 var(--sans);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  white-space:normal;
+}
+.campaign-details .campaign-source-links > a:focus-visible{
+  outline:3px solid #986a5e;
+  outline-offset:3px;
+  border-radius:3px;
+}
+@media(max-width:700px){
+  .portfolio-unified-gallery .portfolio-story-info,
+  .portfolio-unified-gallery .campaign-item .card-info {min-height:150px;}
+  .portfolio-project-footer {padding:8px 11px;}
+  .campaign-source-links {column-gap:12px;row-gap:8px;}
+  .campaign-details .campaign-source-links > .case-source,
+  .campaign-details .campaign-source-links > .case-companion-link {
+    font-size:12.5px;
+    min-height:44px;
+  }
+}
+@media(max-width:540px){
+  .portfolio-unified-gallery .portfolio-story-info,
+  .portfolio-unified-gallery .campaign-item .card-info {min-height:144px;}
+  .portfolio-project-footer .portfolio-project-open {min-height:46px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-project-footer .portfolio-project-open{transition:none!important;animation:none!important;}
+}
