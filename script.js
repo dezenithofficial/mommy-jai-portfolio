@@ -202,11 +202,11 @@
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
   const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','health-personal-care','home-living'];
   const portfolioBatchSize = 6;
-  // Keep two experience projects + two full product rows (6) visible by
+  // Keep three experience projects + two full product rows (6) visible by
   // default; category-specific views retain their existing six-card batch.
-  const portfolioAllInitialVisible = 8;
+  const portfolioAllInitialVisible = 9;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
-      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 23 &&
+      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 24 &&
       portfolioTrackHeadings.length === 2 &&
       portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
         ['experiences','products'].includes(card.dataset.portfolioTrack))) {
