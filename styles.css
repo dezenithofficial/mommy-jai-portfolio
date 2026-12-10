@@ -2635,7 +2635,7 @@ body.viewer-open{overflow:hidden}
 /* V5.0.4 — Portfolio-to-services wayfinding and editorial transition.
    One accessible text shortcut, no extra section or competing CTA panel. */
 .campaign-gallery-heading > p .portfolio-services-shortcut {
-  display:inline-flex;
+  display:flex;
   align-items:center;
   justify-content:flex-start;
   gap:9px;
