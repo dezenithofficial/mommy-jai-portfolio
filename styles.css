@@ -2964,3 +2964,23 @@ body.viewer-open{overflow:hidden}
     transform:none!important;
   }
 }
+
+
+/* V5.0.8 poster settle: authentic images remain visible even before loading. */
+#portfolio-unified-gallery .portfolio-story-art-photo .portfolio-story-thumb,
+#portfolio-unified-gallery .campaign-thumb,
+#portfolio-unified-gallery .gogi-photo-img,
+.campaign-item-featured .campaign-thumb {
+  transition:opacity .24s ease,transform .24s var(--mj-editorial-ease);
+}
+#portfolio-unified-gallery img.poster-pending,
+.campaign-item-featured img.poster-pending {
+  opacity:.84;
+}
+@media(prefers-reduced-motion:reduce) {
+  #portfolio-unified-gallery img.poster-pending,
+  .campaign-item-featured img.poster-pending {opacity:1!important;}
+  #portfolio-unified-gallery .campaign-thumb,
+  #portfolio-unified-gallery .gogi-photo-img,
+  .campaign-item-featured .campaign-thumb {transition:none!important;}
+}
