@@ -2452,3 +2452,11 @@ body.viewer-open{overflow:hidden}
     grid-column:span 6;
   }
 }
+
+
+/* Grid specificity fix: the preexisting .work-grid.work-gallery selector
+   overrides a single-class declaration. Keep six explicit columns at every
+   breakpoint, with individual cards spanning 2, 3 or 6 tracks as needed. */
+#portfolio-unified-gallery.work-grid.work-gallery {
+  grid-template-columns:repeat(6,minmax(0,1fr));
+}
