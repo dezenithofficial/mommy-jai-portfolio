@@ -2984,3 +2984,104 @@ body.viewer-open{overflow:hidden}
   #portfolio-unified-gallery .gogi-photo-img,
   .campaign-item-featured .campaign-thumb {transition:none!important;}
 }
+
+
+/* V5.0.9 — Why Work With Jai: compact editorial feature cards.
+   Scoped to the existing value section; no external assets or interaction changes. */
+.work-section .creator-value {
+  display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(0,2.36fr);
+  align-items:stretch;
+  gap:clamp(20px,2.6vw,34px);
+  margin-top:clamp(32px,4vw,48px);
+  padding:clamp(28px,3.5vw,42px) 0;
+  border-top:1px solid var(--mj-editorial-edge);
+  border-bottom:1px solid var(--mj-editorial-edge);
+}
+.work-section .creator-value-intro {
+  min-width:0;
+  align-self:stretch;
+  border-right:1px solid var(--mj-editorial-edge);
+  padding-right:clamp(18px,2.3vw,28px);
+}
+.work-section .creator-value-intro .kicker {margin:0 0 16px;}
+.work-section .creator-value-intro .kicker::after {
+  content:"";
+  display:block;
+  width:34px;
+  height:2px;
+  background:var(--rose);
+  margin-top:12px;
+}
+.work-section .creator-value h3 {
+  margin:0;
+  color:var(--charcoal);
+  font-size:clamp(33px,3.5vw,46px);
+  line-height:1.03;
+  letter-spacing:-.035em;
+  overflow-wrap:normal;
+}
+.work-section .creator-value h3 em {display:block;color:var(--rose-deep);margin-top:4px;}
+.work-section .creator-value-points {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+  min-width:0;
+}
+.work-section .creator-value-points > .creator-value-card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:clamp(15px,1.65vw,23px);
+  border:1px solid var(--mj-editorial-edge);
+  border-radius:14px;
+  background:linear-gradient(135deg,#f5eee8,#f8f3ef);
+}
+.work-section .creator-value-icon {flex:none;display:block;color:#765247;margin:0 0 13px;}
+.work-section .creator-value-card h4 {
+  font-family:var(--serif);
+  font-size:clamp(23px,2vw,28px);
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-.018em;
+  color:var(--mj-editorial-ink);
+  margin:0 0 12px;
+}
+.work-section .creator-value-card h4::after {
+  content:"";
+  display:block;
+  width:26px;
+  height:1px;
+  background:var(--rose);
+  margin-top:12px;
+}
+.work-section .creator-value-card p {
+  margin:0;
+  color:var(--mj-editorial-muted);
+  font-size:13.5px;
+  line-height:1.65;
+  overflow-wrap:break-word;
+}
+@media(max-width:940px) {
+  .work-section .creator-value {grid-template-columns:minmax(0,1fr);gap:22px;}
+  .work-section .creator-value-intro {border-right:0;padding-right:0;}
+  .work-section .creator-value h3 {font-size:clamp(34px,5vw,44px);}
+  .work-section .creator-value h3 em {display:inline;margin-top:0;}
+}
+@media(max-width:620px) {
+  .work-section .creator-value {gap:20px;padding:25px 0;margin-top:30px;}
+  .work-section .creator-value-points {grid-template-columns:minmax(0,1fr);gap:10px;}
+  .work-section .creator-value-points > .creator-value-card {
+    display:grid;
+    grid-template-columns:40px minmax(0,1fr);
+    column-gap:13px;
+    row-gap:5px;
+    padding:15px;
+  }
+  .work-section .creator-value-icon {grid-column:1;grid-row:1 / span 2;width:40px;height:40px;margin:0;}
+  .work-section .creator-value-card h4 {grid-column:2;margin:0;font-size:25px;}
+  .work-section .creator-value-card h4::after {display:none;}
+  .work-section .creator-value-card p {grid-column:2;font-size:13.5px;line-height:1.6;}
+}
