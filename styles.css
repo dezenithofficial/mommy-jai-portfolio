@@ -2707,3 +2707,121 @@ body.viewer-open{overflow:hidden}
     grid-column:span 6;
   }
 }
+
+
+/* V5.0.7 — After-gallery social invitation.
+   A compact secondary pathway to current posts, not another lead form.
+   Outside the portfolio browsing region so sticky filters release before it. */
+.work-section .portfolio-social-follow {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);
+  align-items:center;
+  gap:26px clamp(25px,3.4vw,48px);
+  min-width:0;
+  margin-top:clamp(24px,3.5vw,42px);
+  padding:clamp(24px,3.4vw,34px) clamp(21px,3.8vw,43px);
+  background:linear-gradient(125deg,rgba(246,237,231,.96),rgba(250,246,242,.94));
+  border:1px solid rgba(141,104,91,.17);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(65,44,38,.025);
+}
+.portfolio-social-copy {min-width:0;}
+.portfolio-social-copy .kicker {
+  margin:0 0 7px;
+  color:#956b5e;
+}
+.portfolio-social-copy h3 {
+  margin:0;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(29px,3.3vw,42px);
+  line-height:1.08;
+  letter-spacing:-.03em;
+}
+.portfolio-social-copy h3 em {
+  font-weight:400;
+  color:var(--rose-deep);
+}
+.portfolio-social-copy > p:last-child {
+  max-width:580px;
+  margin:11px 0 0;
+  font-size:13px;
+  line-height:1.7;
+  color:#71645e;
+}
+.portfolio-social-links {
+  display:flex;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:9px;
+  min-width:0;
+}
+.portfolio-social-links a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:1 1 105px;
+  max-width:180px;
+  min-width:0;
+  min-height:46px;
+  gap:8px;
+  padding:12px 13px;
+  border:1px solid rgba(135,100,86,.31);
+  border-radius:9px;
+  background:rgba(255,253,250,.76);
+  color:#765247;
+  font-family:var(--sans);
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.4;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.portfolio-social-links a > span:last-child {
+  flex:0 0 auto;
+  font-size:16px;
+  line-height:1;
+}
+@media(hover:hover) and (pointer:fine) {
+  .portfolio-social-links a:hover {
+    border-color:#a7796c;
+    background:#fffdfb;
+    transform:translateY(-2px);
+  }
+}
+.portfolio-social-links a:focus-visible {
+  outline:3px solid #95695c;
+  outline-offset:3px;
+  background:#fffdfb;
+}
+@media(max-width:940px) {
+  .work-section .portfolio-social-follow {
+    grid-template-columns:minmax(0,1fr);
+    gap:17px;
+  }
+  .portfolio-social-links {justify-content:flex-start;}
+  .portfolio-social-links a {flex:0 1 145px;}
+}
+@media(max-width:540px) {
+  .work-section .portfolio-social-follow {
+    margin-top:26px;
+    padding:23px 19px;
+    gap:16px;
+  }
+  .portfolio-social-copy h3 {font-size:clamp(31px,8.5vw,39px);}
+  .portfolio-social-copy > p:last-child {font-size:13px;margin-top:9px;}
+  .portfolio-social-links {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+  }
+  .portfolio-social-links a {
+    width:100%;
+    max-width:none;
+    min-height:46px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-social-links a {transition:none!important;transform:none!important;}
+}
