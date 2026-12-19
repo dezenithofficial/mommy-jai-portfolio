@@ -53,7 +53,8 @@ export default {async fetch(req,env){
   const guidance={invalid_client:"Check that the client key and secret belong to the same sandbox and are enabled.",invalid_grant:"Start a new authorization; check that the registered callback URI is exact.",invalid_scope:"Check that both read scopes are applied in the sandbox.",unauthorized_client:"Check that Login Kit is enabled in this sandbox.",invalid_request:"Check the sandbox OAuth configuration.",access_denied:"Check the account's consent and target-user registration."};
   if(!tokenResponse.ok||!token|| (providerError&&providerError!=="ok")){
     const reason=knownErrors.has(providerError)?providerError:"unclassified_response";
-    return page("TikTok token exchange failed","<p>Provider status: "+tokenResponse.status+" · "+esc(reason)+"</p><p>"+esc(guidance[reason]||"Start a fresh authorization. The provider did not return a successful token response.")+"</p><p><a href='/'>Restart authorization</a></p>",502,clear);
+    const logId=typeof token?.log_id==="string"&&/^[a-fA-F0-9]{16,80}$/.test(token.log_id)?token.log_id:"";
+    return page("TikTok token exchange failed","<p>Provider status: "+tokenResponse.status+" · "+esc(reason)+"</p>"+(logId?"<p>TikTok support reference: <strong>"+esc(logId)+"</strong></p>":"")+"<p>"+esc(guidance[reason]||"Start a fresh authorization. The provider did not return a successful token response.")+"</p><p><a href='/'>Restart authorization</a></p>",502,clear);
   }
   if(typeof token.access_token!=="string"||!token.access_token||typeof token.open_id!=="string"||!token.open_id)return page("Incomplete TikTok token response","<p>The provider did not return the required access token and account identifier.</p><p><a href='/'>Restart authorization</a></p>",502,clear);
   const parseScopes=value=>new Set(typeof value==="string"?value.split(/[,\s]+/).filter(Boolean):Array.isArray(value)?value.filter(x=>typeof x==="string"):[]);
