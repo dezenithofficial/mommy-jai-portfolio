@@ -1,5 +1,6 @@
 const host="mommy-jai-tiktok-sandbox.mommyjaiferrer.workers.dev";
 const cookie="__Host-mj_tiktok_state";
+const formCookie="__Host-mj_tiktok_form";
 const scopes="user.info.basic,user.info.stats";
 const enc=new TextEncoder();
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
@@ -18,10 +19,21 @@ export default {async fetch(req,env){
  if(!env.SANDBOX_CLIENT_KEY||!env.SANDBOX_CLIENT_SECRET||!env.OWNER_SETUP_KEY||!env.STATE_SIGNING_KEY)return page("Sandbox not configured","<p>The owner must configure the sandbox credentials before testing.</p>",503);
  const redirect="https://"+host+"/callback";
  try{
- if(url.pathname==="/"&&req.method==="GET")return page("Connect TikTok (test)","<p>Owner-only test. No public follower statistics will be changed. You will be redirected to TikTok for consent.</p><form method='post' action='/connect'><label for='key'>Owner setup key</label><br><input id='key' name='key' type='password' required autocomplete='off'><br><button>Continue with TikTok</button></form>");
+ if(url.pathname==="/"&&req.method==="GET"){
+  const nonce=random(),value="form."+nonce+"."+String(Date.now()+10*60000);
+  const signed=value+"."+await sign(value,env.STATE_SIGNING_KEY);
+  return page("Connect TikTok (test)","<p>Owner-only test. No public follower statistics will be changed. You will be redirected to TikTok for consent.</p><form method='post' action='/connect'><input type='hidden' name='csrf' value='"+nonce+"'><label for='key'>Owner setup key</label><br><input id='key' name='key' type='password' required autocomplete='off'><br><button>Continue with TikTok</button></form>",200,{"Set-Cookie":formCookie+"="+signed+"; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600"});
+ }
  if(url.pathname==="/connect"&&req.method==="POST"){
-  if(req.headers.get("Origin")!=="https://"+host||Number(req.headers.get("Content-Length")||0)>4096)return page("Request rejected","",403);
+  // no-referrer can cause legitimate same-origin POSTs to carry Origin: null.
+  // The signed, expiring form token and Strict cookie bind the POST to its GET.
+  const origin=req.headers.get("Origin"),site=req.headers.get("Sec-Fetch-Site");
+  if((origin&&origin!=="null"&&origin!=="https://"+host)||(site&&site!=="same-origin"&&site!=="none")||Number(req.headers.get("Content-Length")||0)>4096)return page("Request rejected","<p>Open the connection page and start again.</p>",403);
+  const raw=(req.headers.get("Cookie")||"").split(/;\s*/).find(c=>c.startsWith(formCookie+"="))?.slice(formCookie.length+1)||"";
+  const [purpose,nonce,expires,sig]=raw.split(".");
+  if(purpose!=="form"||!nonce||!sig||!/^\d+$/.test(expires||"")||Number(expires)<Date.now()||!equal(sig,await sign(purpose+"."+nonce+"."+expires,env.STATE_SIGNING_KEY)))return page("Request rejected","<p>Open the connection page and start again.</p>",403);
   const f=await req.formData();const key=f.get("key");
+  if(!equal(nonce,f.get("csrf")))return page("Request rejected","<p>Open the connection page and start again.</p>",403);
   if(typeof key!=="string"||key.length>256||!await sameSecret(key,env.OWNER_SETUP_KEY))return page("Access denied","<p>Check your local owner setup key.</p>",403);
   const state=random(),value=state+"."+String(Date.now()+10*60000),signed=value+"."+await sign(value,env.STATE_SIGNING_KEY);
   const auth=new URL("https://www.tiktok.com/v2/auth/authorize/");
