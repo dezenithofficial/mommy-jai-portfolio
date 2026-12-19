@@ -4,3 +4,7 @@ Independent sandbox Worker (no D1 binding, no production metrics mutation). Owne
 
 ## Browser compatibility correction
 Reproduced HTTP 403 on real Chromium form submission: Referrer-Policy no-referrer produced Origin: null. The POST now validates a signed, expiring form nonce bound to a Secure HttpOnly SameSite=Strict cookie and matching hidden form field. Explicit foreign origins/cross-site fetches remain rejected; owner key and signed OAuth callback state still required. No credentials changed.
+
+
+## Token response diagnostics
+Consent reached and callback state accepted in owner test; original error combined missing credentials and missing scopes. Now distinguishes provider exchange error, incomplete token response, and missing scope; compares documented callback scopes with token scopes, never prints credentials, authorization codes or raw provider response. Both token scopes and successful matching User Info response remain mandatory.

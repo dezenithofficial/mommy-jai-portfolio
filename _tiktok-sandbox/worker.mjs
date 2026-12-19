@@ -46,9 +46,24 @@ export default {async fetch(req,env){
   if(!state||!expires||!sig||!equal(sig,await sign(state+"."+expires,env.STATE_SIGNING_KEY))||Number(expires)<Date.now()||!equal(state,url.searchParams.get("state")))return page("Authorization could not be verified","<p>Start a new test from the connection page.</p>",403,clear);
   const code=url.searchParams.get("code");
   if(!code||url.searchParams.has("error"))return page("Authorization not completed","<p>No test statistics were saved.</p>",400,clear);
-  const token=await call("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_key:env.SANDBOX_CLIENT_KEY,client_secret:env.SANDBOX_CLIENT_SECRET,code,grant_type:"authorization_code",redirect_uri:redirect})});
-  const granted=new Set(String(token.scope||"").split(/[,\s]+/));
-  if(!token.access_token||!token.open_id||!scopes.split(",").every(s=>granted.has(s)))return page("Required read access not granted","<p>Please authorize both profile and statistics scopes.</p>",400,clear);
+  const tokenResponse=await fetch("https://open.tiktokapis.com/v2/oauth/token/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},body:new URLSearchParams({client_key:env.SANDBOX_CLIENT_KEY,client_secret:env.SANDBOX_CLIENT_SECRET,code,grant_type:"authorization_code",redirect_uri:redirect}),signal:AbortSignal.timeout(12000)});
+  const token=await tokenResponse.json().catch(()=>null);
+  const knownErrors=new Set(["invalid_client","invalid_grant","invalid_request","invalid_scope","unauthorized_client","access_denied","unsupported_grant_type","server_error","temporarily_unavailable"]);
+  const providerError=typeof token?.error==="string"?token.error:token?.error?.code;
+  const guidance={invalid_client:"Check that the client key and secret belong to the same sandbox and are enabled.",invalid_grant:"Start a new authorization; check that the registered callback URI is exact.",invalid_scope:"Check that both read scopes are applied in the sandbox.",unauthorized_client:"Check that Login Kit is enabled in this sandbox.",invalid_request:"Check the sandbox OAuth configuration.",access_denied:"Check the account's consent and target-user registration."};
+  if(!tokenResponse.ok||!token|| (providerError&&providerError!=="ok")){
+    const reason=knownErrors.has(providerError)?providerError:"unclassified_response";
+    return page("TikTok token exchange failed","<p>Provider status: "+tokenResponse.status+" · "+esc(reason)+"</p><p>"+esc(guidance[reason]||"Start a fresh authorization. The provider did not return a successful token response.")+"</p><p><a href='/'>Restart authorization</a></p>",502,clear);
+  }
+  if(typeof token.access_token!=="string"||!token.access_token||typeof token.open_id!=="string"||!token.open_id)return page("Incomplete TikTok token response","<p>The provider did not return the required access token and account identifier.</p><p><a href='/'>Restart authorization</a></p>",502,clear);
+  const parseScopes=value=>new Set(typeof value==="string"?value.split(/[,\s]+/).filter(Boolean):Array.isArray(value)?value.filter(x=>typeof x==="string"):[]);
+  const granted=parseScopes(token.scope);
+  const callbackScopes=parseScopes(url.searchParams.get("scopes"));
+  const required=scopes.split(",");
+  if(!required.every(s=>granted.has(s))){
+    const report=required.map(s=>"<li>"+esc(s)+": consent callback "+(callbackScopes.has(s)?"granted":"not reported")+"; token "+(granted.has(s)?"granted":"not reported")+"</li>").join("");
+    return page("Required read access not confirmed","<p>Consent was returned, but the token does not confirm both requested permissions.</p><ul>"+report+"</ul><p>Check the sandbox scopes and consent, then start a fresh authorization.</p><p><a href='/'>Restart authorization</a></p>",400,clear);
+  }
   const result=await call("https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,follower_count",{headers:{Authorization:"Bearer "+token.access_token}});
   const user=result.data?.user;
   if(result.error?.code!=="ok"||user?.open_id!==token.open_id||!Number.isSafeInteger(user.follower_count)||user.follower_count<0)throw Error("verification");
