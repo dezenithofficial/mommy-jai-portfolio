@@ -3107,3 +3107,10 @@ body.viewer-open{overflow:hidden}
   .social-discovery .portfolio-social-links a > span:last-child {font-size:12px;}
   .contact-section {padding-top:48px;}
 }
+
+/* V5.2.0 — experience-led UGC positioning. Existing gallery structure retained. */
+.work-section .portfolio-intro {display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--mj-editorial-edge);padding:14px 0 10px;margin-top:18px;color:var(--mj-editorial-muted);}
+.portfolio-intro p {font-size:13px;line-height:1.6;margin:0;}
+.portfolio-intro .portfolio-services-shortcut {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#785144;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
+.portfolio-track-heading h3 {margin:0;max-width:620px;color:#3b322f;font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);font-weight:500;letter-spacing:-.025em;line-height:1.13;}
+@media(max-width:700px){.portfolio-intro{margin-top:10px;gap:0;padding:10px 0 6px;}.portfolio-track-heading h3{font-size:clamp(26px,7vw,33px);}}
