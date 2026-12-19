@@ -210,7 +210,7 @@
 
 
   // V4.9.1 — One gallery, one category filter and progressive disclosure.
-  // All 18 projects remain present and usable when JavaScript is unavailable.
+  // All projects remain present and usable when JavaScript is unavailable.
   const portfolioControls = document.getElementById('portfolio-category-controls');
   const portfolioGallery = document.getElementById('portfolio-unified-gallery');
   const portfolioResult = document.getElementById('portfolio-result-status');
@@ -227,10 +227,12 @@
   const initialAllVisible = () =>
     window.matchMedia('(max-width: 700px)').matches ? 6 : 9;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
-      portfolioButtons.length === portfolioCategories.length && portfolioCards.length === 24 &&
+      portfolioButtons.length === portfolioCategories.length && portfolioCards.length > 0 &&
       portfolioTrackHeadings.length === 2 &&
       portfolioCards.every(card => portfolioCategories.includes(card.dataset.portfolioCategory) &&
         ['experiences','products'].includes(card.dataset.portfolioTrack))) {
+    const allCount = portfolioButtons.find(button => button.dataset.portfolioFilter === 'all')?.querySelector('span');
+    if (allCount) allCount.textContent = String(portfolioCards.length);
     let activeCategory = 'all';
     let visibleLimit = initialAllVisible();
     let userExpandedGallery = false;
@@ -254,7 +256,7 @@
       const label = portfolioButtons.find(button => button.dataset.portfolioFilter === activeCategory)
         ?.childNodes[0]?.textContent?.trim() || 'projects';
       portfolioResult.textContent = activeCategory === 'all'
-        ? 'Showing ' + shown + ' of ' + matching.length + ' additional projects.'
+        ? 'Showing ' + shown + ' of ' + matching.length + ' projects.'
         : 'Showing ' + shown + ' of ' + matching.length + ' ' +
           (matching.length === 1 ? 'project' : 'projects') + ' in ' + label + '.';
       const remaining = matching.length - shown;
