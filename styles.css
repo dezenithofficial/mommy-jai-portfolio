@@ -3114,3 +3114,13 @@ body.viewer-open{overflow:hidden}
 .portfolio-intro .portfolio-services-shortcut {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#785144;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
 .portfolio-track-heading h3 {margin:0;max-width:620px;color:#3b322f;font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);font-weight:500;letter-spacing:-.025em;line-height:1.13;}
 @media(max-width:700px){.portfolio-intro{margin-top:10px;gap:0;padding:10px 0 6px;}.portfolio-track-heading h3{font-size:clamp(26px,7vw,33px);}}
+
+/* v5.2.2 — progressive enhancement of existing social links */
+.social-profile-content{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
+.social-stat[hidden],.social-metrics-note[hidden]{display:none!important;}
+.social-stat{display:flex;flex-direction:column;gap:2px;}
+.social-follower-number{font-family:var(--serif);font-size:clamp(20px,2vw,29px);font-weight:600;line-height:1.1;color:var(--charcoal);font-variant-numeric:tabular-nums;}
+.social-stat small{font-size:10px;line-height:1.3;font-weight:500;color:#685b54;}
+.social-discovery .has-follower-counts a{min-height:86px;white-space:normal;}
+.social-metrics-note{grid-column:1/-1;margin:0;color:var(--mj-editorial-muted);font-size:11px;line-height:1.5;}
+@media(max-width:700px){.social-discovery .has-follower-counts a{align-items:flex-start;padding:10px 5px;}.social-profile-content{gap:6px;}.social-follower-number{font-size:clamp(16px,5vw,22px);}.social-discovery .has-follower-counts .social-profile-content{align-items:center;}.social-discovery .has-follower-counts a>span:last-child{align-self:flex-start;}}
