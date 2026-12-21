@@ -3119,7 +3119,7 @@ body.viewer-open{overflow:hidden}
 .social-profile-content{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
 .social-stat[hidden],.social-metrics-note[hidden]{display:none!important;}
 .social-stat{display:flex;flex-direction:column;gap:2px;}
-.social-follower-number{font-family:var(--serif);font-size:clamp(20px,2vw,29px);font-weight:600;line-height:1.1;color:var(--charcoal);font-variant-numeric:tabular-nums;}
+.social-follower-number{font-family:var(--sans);font-size:clamp(20px,2vw,29px);font-weight:700;line-height:1.15;color:var(--charcoal);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-0.025em;}
 .social-stat small{font-size:10px;line-height:1.3;font-weight:500;color:#685b54;}
 .social-discovery .has-follower-counts a{min-height:86px;white-space:normal;}
 .social-metrics-note{grid-column:1/-1;margin:0;color:var(--mj-editorial-muted);font-size:11px;line-height:1.5;}
