@@ -67,6 +67,8 @@
         const format=new Intl.NumberFormat("en-US");
         document.getElementById("website-visits").textContent=format.format(d.visits);
         document.getElementById("website-active").textContent=format.format(d.active);
+        document.getElementById("website-online").hidden=d.active===0;
+        document.getElementById("website-active-divider").hidden=d.active===0;
         activity.hidden=false;
       }catch{activity.hidden=true;}finally{busy=false;}
     };
