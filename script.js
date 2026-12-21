@@ -613,4 +613,11 @@
     brandDrawer.addEventListener('close',resetBrandDrawer);
   }
 
+  // Keep the native contact anchor; preselect the exchange inquiry without changing other fields.
+  document.querySelector("[data-experience-inquiry]")?.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const type = document.getElementById("inquiry-type");
+    if (type) type.value = "Hosted experience / product-exchange (x-deal)";
+  });
+
 })();
