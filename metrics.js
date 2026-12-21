@@ -4,6 +4,7 @@
   const allowed=["mommy-jai-portfolio.pages.dev","staging-v521-v522.mommy-jai-portfolio.pages.dev","staging-v523.mommy-jai-portfolio.pages.dev","staging-v524.mommy-jai-portfolio.pages.dev"];
   if(!allowed.includes(location.hostname))return;
   const skipTracking=navigator.globalPrivacyControl===true||navigator.doNotTrack==="1"||window.doNotTrack==="1";
+  let initialVisit=Promise.resolve();
   if(!skipTracking){
     const record=()=>{
       let kind="page";
@@ -12,7 +13,7 @@
         if(Date.now()-last>30*60*1000)kind="session";
         sessionStorage.setItem("mj-visit-last",String(Date.now()));
       }catch{}
-      fetch(base+"/visit",{method:"POST",body:kind,headers:{"Content-Type":"text/plain"},credentials:"omit",keepalive:true,referrerPolicy:"no-referrer"}).catch(()=>{});
+      initialVisit=fetch(base+"/visit",{method:"POST",body:kind,headers:{"Content-Type":"text/plain"},credentials:"omit",keepalive:true,referrerPolicy:"no-referrer"}).catch(()=>{});
     };
     if(document.visibilityState==="prerender")document.addEventListener("prerenderingchange",record,{once:true});else record();
   }
@@ -43,13 +44,28 @@
   render();
   const activity=document.getElementById("hero-activity");
   if(activity){
-    // Ephemeral per-document identifier, not stored in cookies or browser storage.
-    const tabId=!skipTracking&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;
+    // Reuse within one tab across reloads, rotate after the two-minute presence window.
+    // No identifier is written for visitors who opt out.
+    let memoryId=null,memorySeen=0;
+    const currentTabId=()=>{
+      if(skipTracking||typeof crypto.randomUUID!=="function")return null;
+      const now=Date.now();
+      try{
+        const saved=JSON.parse(sessionStorage.getItem("mj-presence")||"null");
+        if(saved&&typeof saved.id==="string"&&/^[0-9a-f-]{36}$/.test(saved.id)&&now-saved.seen<120000&&now>=saved.seen){memoryId=saved.id;memorySeen=saved.seen;}
+      }catch{}
+      if(!memoryId||now-memorySeen>=120000)memoryId=crypto.randomUUID();
+      memorySeen=now;
+      try{sessionStorage.setItem("mj-presence",JSON.stringify({id:memoryId,seen:now}));}catch{}
+      return memoryId;
+    };
     let busy=false;
     const refreshActivity=async()=>{
       if(document.visibilityState!=="visible"||busy)return;
       busy=true;
       try{
+        await initialVisit;
+        const tabId=currentTabId();
         const r=await fetch(base+"/activity",{method:tabId?"POST":"GET",...(tabId?{body:tabId,headers:{"Content-Type":"text/plain"}}:{}),credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(6000)});
         if(!r.ok)throw Error("activity unavailable");
         const d=await r.json();
