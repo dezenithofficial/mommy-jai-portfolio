@@ -3140,3 +3140,4 @@ body.viewer-open{overflow:hidden}
 .portfolio-social-shortcut a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#785144;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
 .portfolio-social-shortcut a:focus-visible{outline:3px solid #916b5e;outline-offset:3px;border-radius:3px;}
 #socials{scroll-margin-top:100px;}
+
