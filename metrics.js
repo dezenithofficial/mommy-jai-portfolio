@@ -23,26 +23,20 @@
     try{
       const r=await fetch(base+"/followers",{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(6000)});
       if(!r.ok)return;
-      const {stats}=await r.json();let visible=0,oldest=Infinity;
+      const {stats}=await r.json();let visible=0;
       for(const node of nodes){
         const item=stats?.[node.dataset.socialStat],timestamp=Date.parse(item?.updatedAt);
         if(!Number.isSafeInteger(item?.count)||item.count<0||!Number.isFinite(timestamp)||timestamp>Date.now()+60000||Date.now()-timestamp>7*86400000)continue;
         const count=new Intl.NumberFormat("en-US").format(item.count);
         node.querySelector(".social-follower-number").textContent=count;
-        node.hidden=false;oldest=Math.min(oldest,timestamp);visible++;
+        node.hidden=false;visible++;
         const link=node.closest("a");link.setAttribute("aria-label",link.dataset.profileLabel+", "+count+" followers, updated "+new Date(timestamp).toLocaleDateString("en-PH"));
       }
-      const note=document.getElementById("social-metrics-note");
-      if(visible&&note){
-        const date=new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Manila"}).format(oldest);
-        note.textContent=(visible===2?"Facebook & Instagram":"Available Meta counts")+" · last synced "+date+" PHT"+(Date.now()-oldest>86400000?" · awaiting refresh":"");
-        note.hidden=false;
-        document.querySelector(".portfolio-social-links")?.classList.add("has-follower-counts");
-      }
+      if(visible)document.querySelector(".portfolio-social-links")?.classList.add("has-follower-counts");
     }catch{/* Keep fully functional profile links when the service is unavailable. */}
   };
   render();
-  const activity=document.getElementById("hero-activity");
+  const activity=document.getElementById("header-activity");
   if(activity){
     // Reuse within one tab across reloads, rotate after the two-minute presence window.
     // No identifier is written for visitors who opt out.
