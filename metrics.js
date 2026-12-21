@@ -34,7 +34,7 @@
       const note=document.getElementById("social-metrics-note");
       if(visible&&note){
         const date=new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Manila"}).format(oldest);
-        note.textContent=(visible===3?"Follower counts":"Available follower counts")+" · last updated "+date+" PHT"+(Date.now()-oldest>86400000?" · awaiting refresh":"");
+        note.textContent=(visible===2?"Facebook & Instagram":"Available Meta counts")+" · last synced "+date+" PHT"+(Date.now()-oldest>86400000?" · awaiting refresh":"");
         note.hidden=false;
         document.querySelector(".portfolio-social-links")?.classList.add("has-follower-counts");
       }
