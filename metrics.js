@@ -36,8 +36,8 @@
     }catch{/* Keep fully functional profile links when the service is unavailable. */}
   };
   render();
-  const activity=document.getElementById("header-activity");
-  if(activity){
+  // Private presence recording only. No visitor totals are requested or rendered.
+  if(!skipTracking&&typeof crypto.randomUUID==="function"){
     // Reuse within one tab across reloads, rotate after the two-minute presence window.
     // No identifier is written for visitors who opt out.
     let memoryId=null,memorySeen=0;
@@ -60,17 +60,9 @@
       try{
         await initialVisit;
         const tabId=currentTabId();
-        const r=await fetch(base+"/activity",{method:tabId?"POST":"GET",...(tabId?{body:tabId,headers:{"Content-Type":"text/plain"}}:{}),credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(6000)});
-        if(!r.ok)throw Error("activity unavailable");
-        const d=await r.json();
-        if(!Number.isSafeInteger(d.visits)||d.visits<0||!Number.isSafeInteger(d.active)||d.active<0)throw Error("invalid activity");
-        const format=new Intl.NumberFormat("en-US");
-        document.getElementById("website-visits").textContent=format.format(d.visits);
-        document.getElementById("website-active").textContent=format.format(d.active);
-        document.getElementById("website-online").hidden=d.active===0;
-        document.getElementById("website-active-divider").hidden=d.active===0;
-        activity.hidden=false;
-      }catch{activity.hidden=true;}finally{busy=false;}
+        if(!tabId)return;
+        await fetch(base+"/activity",{method:"POST",body:tabId,headers:{"Content-Type":"text/plain"},credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(6000)});
+      }catch{/* Analytics failure must not affect the portfolio. */}finally{busy=false;}
     };
     refreshActivity();
     setInterval(refreshActivity,60000);
