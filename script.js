@@ -219,13 +219,11 @@
   const portfolioTrackHeadings = portfolioGallery ? [...portfolioGallery.querySelectorAll('[data-portfolio-track-heading]')] : [];
   const portfolioMoreActions = document.getElementById('portfolio-more-actions');
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
-  const portfolioCategories = ['all','food-experiences','baby-kids','mom-essentials','health-personal-care','home-living'];
+  const portfolioCategories = ['all','food-experiences','baby-kids','health-personal-care','home-living'];
   const portfolioBatchSize = 6;
-  // Preserve the curated desktop opening (3 experiences + 6 products).
-  // On phones, begin with 3 experiences + 3 products so the visitor can
-  // reach services sooner; explicit Show More always remains six per click.
-  const initialAllVisible = () =>
-    window.matchMedia('(max-width: 700px)').matches ? 6 : 9;
+  // Display the full curated nine-project selection at every viewport size.
+  // Keep progressive disclosure available for future portfolio growth.
+  const initialAllVisible = () => 9;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
       portfolioButtons.length === portfolioCategories.length && portfolioCards.length > 0 &&
       portfolioTrackHeadings.length === 2 &&
@@ -612,5 +610,12 @@
     });
     brandDrawer.addEventListener('close',resetBrandDrawer);
   }
+
+  // Keep the native contact anchor; preselect the exchange inquiry without changing other fields.
+  document.querySelector("[data-experience-inquiry]")?.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const type = document.getElementById("inquiry-type");
+    if (type) type.value = "Hosted experience / product-exchange (x-deal)";
+  });
 
 })();

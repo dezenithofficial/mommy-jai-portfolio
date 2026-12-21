@@ -3124,3 +3124,19 @@ body.viewer-open{overflow:hidden}
 .social-discovery .has-follower-counts a{min-height:86px;white-space:normal;}
 .social-metrics-note{grid-column:1/-1;margin:0;color:var(--mj-editorial-muted);font-size:11px;line-height:1.5;}
 @media(max-width:700px){.social-discovery .has-follower-counts a{align-items:flex-start;padding:10px 5px;}.social-profile-content{gap:6px;}.social-follower-number{font-size:clamp(16px,5vw,22px);}.social-discovery .has-follower-counts .social-profile-content{align-items:center;}.social-discovery .has-follower-counts a>span:last-child{align-self:flex-start;}}
+
+/* v5.2.3 — selective experience invitation, secondary to paid services */
+.services-section .experience-invitation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;margin-top:20px;padding:24px 28px;border:1px solid #d8cbc3;border-radius:14px;background:rgba(255,250,246,.53);}
+.experience-invitation .kicker{margin:0 0 8px;color:#785144;}
+.experience-invitation h3{font-family:var(--serif);font-size:clamp(25px,3vw,36px);font-weight:500;line-height:1.12;letter-spacing:-.02em;margin:0 0 8px;color:var(--charcoal);}
+.experience-invitation h3 em{color:#93695e;}
+.experience-invitation-copy>p:last-child{font-size:14px;line-height:1.65;color:#5f5854;max-width:68ch;margin:0;}
+.experience-invitation-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:13px;font-weight:700;color:#785144;text-decoration:underline;text-underline-offset:5px;white-space:nowrap;}
+.experience-invitation-link:focus-visible{outline:3px solid #916b5e;outline-offset:4px;border-radius:3px;}
+@media(max-width:700px){.services-section .experience-invitation{grid-template-columns:minmax(0,1fr);gap:6px;padding:20px 18px;margin-top:16px;}.experience-invitation-link{justify-self:start;white-space:normal;}.experience-invitation-copy>p:last-child{font-size:13px;}}
+
+/* Curated portfolio: quiet handoff to the existing social profile links. */
+.portfolio-social-shortcut{margin:24px 0 0;text-align:center;font-size:14px;line-height:1.6;color:#5f5854;}
+.portfolio-social-shortcut a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#785144;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
+.portfolio-social-shortcut a:focus-visible{outline:3px solid #916b5e;outline-offset:3px;border-radius:3px;}
+#socials{scroll-margin-top:100px;}
