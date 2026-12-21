@@ -1,6 +1,8 @@
 const ORIGINS = new Map([
   ["https://mommy-jai-portfolio.pages.dev","production"],
-  ["https://staging-v521-v522.mommy-jai-portfolio.pages.dev","staging"]
+  ["https://staging-v521-v522.mommy-jai-portfolio.pages.dev","staging"],
+  ["https://staging-v523.mommy-jai-portfolio.pages.dev","staging"],
+  ["https://staging-v524.mommy-jai-portfolio.pages.dev","staging"]
 ]);
 const platforms=["facebook","instagram","tiktok"];
 const minute=()=>Math.floor(Date.now()/60000);
@@ -47,6 +49,7 @@ export async function sync(env){
     }catch(e){console.warn("social_sync_failed",platform);}
   }
   await env.DB.prepare("DELETE FROM visit_minutes WHERE minute < ?").bind(minute()-30*1440).run();
+  await env.DB.prepare("DELETE FROM active_tabs WHERE seen_at < ?").bind(Date.now()-120000).run();
 }
 export default {
   async fetch(request,env){
@@ -63,6 +66,19 @@ export default {
         if(raw.length>100||!["page","session"].includes(raw))return json({error:"invalid_event"},400,origin);
         await env.DB.prepare("INSERT INTO visit_minutes(scope,minute,pageviews,session_starts) VALUES(?,?,1,?) ON CONFLICT(scope,minute) DO UPDATE SET pageviews=pageviews+1,session_starts=session_starts+excluded.session_starts").bind(scope,minute(),raw==="session"?1:0).run();
         return json({ok:true},200,origin);
+      }
+      if(url.pathname==="/activity" && (request.method==="GET" || request.method==="POST")){
+        const now=Date.now();
+        if(request.method==="POST" && request.headers.get("DNT")!=="1" && request.headers.get("Sec-GPC")!=="1"){
+          const id=await request.text();
+          if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id))return json({error:"invalid_presence"},400,origin);
+          await env.DB.batch([
+            env.DB.prepare("DELETE FROM active_tabs WHERE scope=? AND seen_at<?").bind(scope,now-120000),
+            env.DB.prepare("INSERT INTO active_tabs(scope,tab_id,seen_at) VALUES(?,?,?) ON CONFLICT(scope,tab_id) DO UPDATE SET seen_at=excluded.seen_at").bind(scope,id,now)
+          ]);
+        }
+        const row=await env.DB.prepare("SELECT COALESCE((SELECT pageviews FROM visit_totals WHERE scope=?),0) AS visits,(SELECT COUNT(*) FROM active_tabs WHERE scope=? AND seen_at>=?) AS active").bind(scope,scope,now-120000).first();
+        return json({visits:count(row.visits),active:count(row.active)},200,origin);
       }
       if(url.pathname==="/followers"&&request.method==="GET"){
         const {results}=await env.DB.prepare("SELECT platform,count,updated_at FROM followers WHERE updated_at >= ?").bind(Date.now()-7*86400000).all();

@@ -3140,3 +3140,11 @@ body.viewer-open{overflow:hidden}
 .portfolio-social-shortcut a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#785144;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
 .portfolio-social-shortcut a:focus-visible{outline:3px solid #916b5e;outline-offset:3px;border-radius:3px;}
 #socials{scroll-margin-top:100px;}
+
+/* Compact, non-promotional website activity beside creator identity. */
+.hero-activity[hidden]{display:none!important;}
+.hero-activity{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-top:13px;color:#65564e;font:500 12px/1.5 var(--sans);}
+.hero-activity>span{display:inline-flex;align-items:center;gap:5px;}
+.hero-activity strong{color:var(--charcoal);font-weight:700;font-variant-numeric:lining-nums tabular-nums;}
+.hero-activity-divider{width:1px;height:13px;background:#cdbcb2;}
+.activity-dot{width:7px;height:7px;border-radius:50%;background:#657e65;flex:none;}
