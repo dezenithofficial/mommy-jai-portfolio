@@ -3141,3 +3141,11 @@ body.viewer-open{overflow:hidden}
 .portfolio-social-shortcut a:focus-visible{outline:3px solid #916b5e;outline-offset:3px;border-radius:3px;}
 #socials{scroll-margin-top:100px;}
 
+
+/* Hero CTA micro-refinement: preserve the editorial hierarchy and fit short labels on mobile. */
+.hero-actions{flex-wrap:wrap;}
+.hero-actions>a{white-space:nowrap;min-height:44px;}
+.hero-actions>.text-link{display:inline-flex;align-items:center;gap:7px;}
+.hero-actions>.text-link span{margin-left:0;}
+@media(max-width:700px){.hero-actions{gap:14px;}.hero-actions>.button{padding-inline:14px;gap:10px;}.hero-actions>.text-link{font-size:12px;}}
+@media(max-width:380px){.hero-actions{gap:10px;}.hero-actions>.button{padding-inline:12px;gap:8px;}}
