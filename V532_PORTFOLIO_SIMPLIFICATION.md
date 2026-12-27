@@ -1,0 +1,7 @@
+# v5.3.2 — Portfolio card simplification
+
+Owner approved consolidating campaign details into View project. All 11 original project articles remain byte-identical; 40 authored campaign facts remain intact. Hide native disclosures only after the relevant project viewer initializes, preserving native details and original post links when JavaScript is disabled. Both existing viewer implementations supported. Older published-story viewer also copies authored facts not already represented by an identical label/value. No media, links, inquiry or analytics changes. Production SEO restored.
+
+Staging 0bf7b5ad88914c8a34cb524f3221158fbed46f5e: Chromium widths 1366, 1024, 768, 390, 320; all 11 disclosures hidden and CTA height at least 46px, no document/card overflow. All 11 viewers retained original URLs, all authored facts, embedded URLs and any existing companion link. Escape/focus restoration and next/previous within each existing viewer group passed. Five category filters passed. Native disclosure with JavaScript disabled verified. No runtime errors. Initial staging test uncovered the second viewer group; corrected and all checks rerun. No actual third-party playback, physical Safari or full WCAG audit performed.
+
+Rollback reference: 8b4af68ac7e3c26b6ecbc2a4818da99fdea1d972. Restore index.html, styles.css and script.js in a new commit while preserving unrelated subsequent edits. Production verification follows.
