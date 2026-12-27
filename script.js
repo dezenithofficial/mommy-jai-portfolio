@@ -467,6 +467,18 @@
       origin = null;
       active = -1;
     });
+
+    // v5.3.2: the initialized project viewer exposes the same campaign facts.
+    // Hide redundant disclosures only when that viewer is available; otherwise
+    // keep native details and original-post links accessible without JavaScript.
+    projects.forEach(project => {
+      if (project.closest('#portfolio-unified-gallery') &&
+          project.querySelector('.portfolio-project-open') &&
+          project.querySelector('.campaign-facts')) {
+        const disclosure = project.querySelector(':scope > .campaign-details');
+        if (disclosure) disclosure.hidden = true;
+      }
+    });
   }
 
   // V4.9.3 — Brand Stories reuse the exact Featured Campaigns modal shell.
