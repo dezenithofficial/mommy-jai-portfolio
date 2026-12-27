@@ -559,6 +559,16 @@
       else if (/PRODUCT EXCHANGE/i.test(arrangement)) addFact('Collaboration type', 'Product exchange');
       else if (/HOSTED EXPERIENCE/i.test(arrangement)) addFact('Collaboration type', 'Hosted experience');
       else if (/PAID SPONSORSHIP|PAID CAMPAIGN/i.test(arrangement)) addFact('Collaboration type', 'Paid campaign');
+      // Preserve all authored disclosure facts when consolidating details in the viewer.
+      // Retain existing derived facts, avoiding duplicate labels when values match.
+      card?.querySelectorAll('.campaign-facts > div').forEach(node => {
+        const label = node.querySelector('dt')?.textContent?.trim();
+        const value = node.querySelector('dd')?.textContent?.trim();
+        const duplicate = [...brandFacts.children].some(fact =>
+          fact.querySelector('dt')?.textContent?.trim() === label &&
+          fact.querySelector('dd')?.textContent?.trim() === value);
+        if (!duplicate) brandFacts.appendChild(node.cloneNode(true));
+      });
       brandOriginal.href = link.href;
       brandFallback.href = link.href;
       brandCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(shown.length).padStart(2,'0');
@@ -621,6 +631,16 @@
       document.body.classList.remove('viewer-open');
     });
     brandDrawer.addEventListener('close',resetBrandDrawer);
+    // The second viewer supports older published-story cards. Keep their native
+    // disclosure fallback if this viewer or its embed is not available.
+    brandStories.forEach(link => {
+      const card = link.closest('#portfolio-unified-gallery > .portfolio-story-item');
+      if (card && getBrandEmbed(link) && card.querySelector('.portfolio-project-open') &&
+          card.querySelector('.campaign-facts')) {
+        const disclosure = card.querySelector(':scope > .campaign-details');
+        if (disclosure) disclosure.hidden = true;
+      }
+    });
   }
 
   // Native contact anchors remain usable without JavaScript. Select only an existing

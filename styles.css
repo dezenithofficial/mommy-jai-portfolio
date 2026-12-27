@@ -3177,4 +3177,5 @@ body.viewer-open{overflow:hidden}
 @media(max-width:360px){#services .services-grid .service-card{padding:18px 16px;}#services .services-grid .service-card h3{font-size:28px;}#services .service-index{right:16px;}}
 
 /* v5.3.2 — one visible project action; preserve native fallback disclosures. */
-#portfolio-unified-gallery > .campaign-item > .campaign-details[hidden]{display:none!important;}
+#portfolio-unified-gallery > .campaign-item > .campaign-details[hidden],
+#portfolio-unified-gallery > .portfolio-story-item > .campaign-details[hidden]{display:none!important;}
