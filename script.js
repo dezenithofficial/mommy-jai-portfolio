@@ -611,11 +611,18 @@
     brandDrawer.addEventListener('close',resetBrandDrawer);
   }
 
-  // Keep the native contact anchor; preselect the exchange inquiry without changing other fields.
-  document.querySelector("[data-experience-inquiry]")?.addEventListener("click", event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const type = document.getElementById("inquiry-type");
-    if (type) type.value = "Hosted experience / product-exchange (x-deal)";
+  // Native contact anchors remain usable without JavaScript. Select only an existing
+  // inquiry option; leave all other user-entered fields and general CTAs unchanged.
+  document.querySelectorAll("#services a[data-inquiry-type]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const type = document.getElementById("inquiry-type");
+      const value = link.dataset.inquiryType;
+      if (type && [...type.options].some(option => option.value === value)) {
+        type.value = value;
+        type.dispatchEvent(new Event("change", {bubbles:true}));
+      }
+    });
   });
 
 })();
