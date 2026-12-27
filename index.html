@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#faf7f3">
   <meta name="description" content="Mommy Jai Ferrer is a Philippines-based food, travel and lifestyle UGC creator producing videos and photos for restaurants, resorts and lifestyle brands, plus creator-published campaigns.">
   <link rel="canonical" href="https://mommy-jai-portfolio.pages.dev/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="noindex, nofollow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_PH">
   <meta property="og:site_name" content="Mommy Jai Ferrer">
@@ -315,14 +315,12 @@
           <input id="brand-name" name="brand" autocomplete="organization" required maxlength="120" placeholder="Your brand name">
           <label for="contact-email">Your email <span aria-hidden="true">*</span></label>
           <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@brand.com">
-          <label for="inquiry-type">Collaboration type</label>
-          <select id="inquiry-type" name="type">
-            <option value="Something else" selected>Not sure yet / something else</option>
-            <option>UGC content production</option>
-            <option>Paid creator-published campaign</option>
-            <option>Ongoing brand content partnership</option>
-            <option>Affiliate partnership</option>
-            <option>Hosted experience / product-exchange (x-deal)</option>
+          <label for="inquiry-type">Collaboration type <span aria-hidden="true">*</span></label>
+          <select id="inquiry-type" name="type" required>
+            <option value="" disabled selected>Select a collaboration type</option>
+            <option value="UGC content production">UGC Content Production</option>
+            <option value="Paid creator-published campaign">Paid Creator Collaboration</option>
+            <option value="Something else">Other / Let's discuss</option>
           </select>
           <label for="inquiry-message">Tell me about your campaign <span aria-hidden="true">*</span></label>
           <textarea id="inquiry-message" name="message" rows="4" maxlength="2000" required placeholder="Your brand, audience, platforms, deliverables, usage needs and timeline..."></textarea>
