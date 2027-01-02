@@ -221,9 +221,9 @@
   const portfolioMoreButton = document.getElementById('portfolio-show-more');
   const portfolioCategories = ['all','food-experiences','baby-kids','health-personal-care','home-living'];
   const portfolioBatchSize = 6;
-  // Display the full curated eleven-project selection at every viewport size.
+  // Display the full curated twelve-project selection at every viewport size.
   // Keep progressive disclosure available for future portfolio growth.
-  const initialAllVisible = () => 11;
+  const initialAllVisible = () => 12;
   if (portfolioControls && portfolioGallery && portfolioResult && portfolioMoreActions && portfolioMoreButton &&
       portfolioButtons.length === portfolioCategories.length && portfolioCards.length > 0 &&
       portfolioTrackHeadings.length === 2 &&
